@@ -267,7 +267,7 @@
       <a href="kontakt.html" class="btn-nav btn-outline">Anfrage</a>
       <a href="konfigurator.html" class="btn-nav btn-red">Konfigurator</a>
     </div>
-    <div class="nav-burger" onclick="document.querySelector('.nav-center').style.display='flex';document.querySelector('.nav-center').style.flexDirection='column';document.querySelector('.nav-center').style.position='fixed';document.querySelector('.nav-center').style.top='64px';document.querySelector('.nav-center').style.left='0';document.querySelector('.nav-center').style.right='0';document.querySelector('.nav-center').style.background='#fff';document.querySelector('.nav-center').style.padding='24px';document.querySelector('.nav-center').style.borderBottom='1px solid #E8E8E8';"><span></span><span></span><span></span></div>
+    <div class="nav-burger" onclick="toggleMenu()" role="button" tabindex="0" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span><span></span></div>
   </nav>
 
   <div class="page-header">
@@ -507,5 +507,19 @@
     </div>
   </div>
 
+
+<script>
+function toggleMenu() {
+  const c = document.querySelector('.nav-center');
+  if (!c) return;
+  const open = c.style.display === 'flex';
+  c.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:20px 24px;gap:16px;border-bottom:1px solid #E8E8E8;z-index:199;box-shadow:0 8px 24px rgba(0,0,0,0.07);';
+  const b = document.querySelector('.nav-burger');
+  if (b) {
+    b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    b.setAttribute('aria-label', open ? 'Menü öffnen' : 'Menü schließen');
+  }
+}
+</script>
 </body>
 </html>
