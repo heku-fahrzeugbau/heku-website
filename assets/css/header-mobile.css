@@ -1,30 +1,56 @@
-/* Mobile-Header (geladen über fonts.css).
+/* Mobile-Header (geladen über fonts.css, gilt für nav und #nav).
    Unter 768px bleibt der Burger als eigener Bedienbereich klar vom
-   Konfigurator getrennt. Wenn eine Sticky-Leiste beide CTAs anbietet, zeigt
-   der Header nur Logo und Burger. Desktop ab 769px bleibt unverändert. */
+   Konfigurator getrennt. Wenn eine Sticky-Leiste oder eine mobile
+   CTA-Leiste beide CTAs anbietet, zeigt der Header nur Logo und Burger.
+   Desktop ab 769px bleibt unverändert. */
 
 @media (max-width: 768px) {
-  /* Auf schmalen Displays passt die Kombination aus Logo, zwei CTAs und
-     Burger nicht sauber in eine Zeile. Die Anfrage bleibt auf der Seite bzw.
-     in der Sticky-Leiste erreichbar; im Header bleibt der wichtigere
-     Konfigurator als eigener Button neben dem klar getrennten Burger. */
+  /* Seiten ohne body { overflow-x: hidden } (z. B. faq, kontakt)
+     können durch die Marquee horizontalen Überlauf erzeugen. */
+  html, body {
+    overflow-x: hidden;
+  }
+
+  /* Auf schmalen Displays passt Logo + Anfrage + Konfigurator + Burger
+     nicht in eine Zeile. Die Anfrage bleibt auf der Seite bzw. in der
+     unteren Leiste erreichbar. */
+  nav .nav-right > a.btn-nav.btn-outline,
+  nav .nav-right > a.btn-outline,
   #nav .nav-right > a.btn-nav.btn-outline,
-  #nav .nav-right > a.btn-outline {
+  #nav .nav-right > a.btn-outline,
+  .nav-right > a.btn-nav.btn-outline,
+  .nav-right > a.btn-outline {
     display: none !important;
   }
 
-  #nav .nav-right {
+  nav .nav-right,
+  #nav .nav-right,
+  .nav-right {
     margin-left: auto !important;
     gap: 0 !important;
+    flex-shrink: 0;
   }
 
+  nav .nav-right > a.btn-nav.btn-red,
+  nav .nav-right > a.btn-red,
   #nav .nav-right > a.btn-nav.btn-red,
-  #nav .nav-right > a.btn-red {
+  #nav .nav-right > a.btn-red,
+  .nav-right > a.btn-nav.btn-red,
+  .nav-right > a.btn-red {
     padding-left: 13px !important;
     padding-right: 13px !important;
+    flex-shrink: 0;
   }
 
-  #nav .nav-burger {
+  /* Burger immer sichtbar und klickbar, auch auf Seiten ohne #nav
+     oder ohne eigene Burger-Regel (z. B. faq.html). */
+  nav .nav-burger,
+  #nav .nav-burger,
+  .nav-burger {
+    display: flex !important;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
     width: 42px;
     min-width: 42px;
     min-height: 42px;
@@ -32,33 +58,130 @@
     padding: 10px;
     align-items: center;
     justify-content: center;
+    position: relative;
+    z-index: 210;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background: transparent;
+    border: 0;
   }
-  /* Anfrage und Konfigurator nur ausblenden, wenn die Leiste im DOM liegt.
-     Dieselbe Schwelle wie .heku-sticky-cta (max-width: 768px). */
+
+  nav .nav-burger span,
+  #nav .nav-burger span,
+  .nav-burger span {
+    width: 22px;
+    height: 1.5px;
+    background: var(--text, #2C2C2C);
+    display: block;
+  }
+
+  nav .nav-logo,
+  #nav .nav-logo,
+  .nav-logo {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  /* Anfrage und Konfigurator ausblenden, wenn eine untere Leiste
+     dieselben CTAs anbietet (heku-sticky-cta oder mobile-cta-bar). */
   body:has(.heku-sticky-cta) .nav-right > a.btn-nav.btn-outline,
   body:has(.heku-sticky-cta) .nav-right > a.btn-nav.btn-red,
+  body:has(.heku-sticky-cta) .nav-right > a.btn-outline,
+  body:has(.heku-sticky-cta) .nav-right > a.btn-red,
   body:has(.heku-sticky-cta) #nav .nav-right > a.btn-outline,
-  body:has(.heku-sticky-cta) #nav .nav-right > a.btn-red {
+  body:has(.heku-sticky-cta) #nav .nav-right > a.btn-red,
+  body:has(.heku-sticky-cta) nav .nav-right > a.btn-outline,
+  body:has(.heku-sticky-cta) nav .nav-right > a.btn-red,
+  body:has(.mobile-cta-bar) .nav-right > a.btn-nav.btn-outline,
+  body:has(.mobile-cta-bar) .nav-right > a.btn-nav.btn-red,
+  body:has(.mobile-cta-bar) .nav-right > a.btn-outline,
+  body:has(.mobile-cta-bar) .nav-right > a.btn-red,
+  body:has(.mobile-cta-bar) nav .nav-right > a.btn-outline,
+  body:has(.mobile-cta-bar) nav .nav-right > a.btn-red,
+  body:has(.mobile-cta-bar) #nav .nav-right > a.btn-outline,
+  body:has(.mobile-cta-bar) #nav .nav-right > a.btn-red {
     display: none !important;
   }
 
-  /* Logo nicht stauchen. Nur auf Seiten mit Leiste, damit die Header-Optik
-     von bootstrailer.html (Konfigurator bleibt sichtbar) gleich bleibt. */
   body:has(.heku-sticky-cta) .nav-logo,
-  body:has(.heku-sticky-cta) #nav .nav-logo {
+  body:has(.heku-sticky-cta) #nav .nav-logo,
+  body:has(.heku-sticky-cta) nav .nav-logo,
+  body:has(.mobile-cta-bar) .nav-logo,
+  body:has(.mobile-cta-bar) #nav .nav-logo,
+  body:has(.mobile-cta-bar) nav .nav-logo {
     flex-shrink: 0;
   }
 
   body:has(.heku-sticky-cta) .nav-logo img,
-  body:has(.heku-sticky-cta) #nav .nav-logo img {
+  body:has(.heku-sticky-cta) #nav .nav-logo img,
+  body:has(.heku-sticky-cta) nav .nav-logo img,
+  body:has(.mobile-cta-bar) .nav-logo img,
+  body:has(.mobile-cta-bar) #nav .nav-logo img,
+  body:has(.mobile-cta-bar) nav .nav-logo img {
     height: 30px;
     width: auto;
     max-width: none;
     object-fit: contain;
   }
+}
 
-  body:has(.heku-sticky-cta) .nav-burger,
-  body:has(.heku-sticky-cta) #nav .nav-burger {
-    flex-shrink: 0;
+
+/* Offenes Burger-Menü: gleiche vertikale Abstände für alle Punkte.
+   Ursache: .nav-dropdown ist ein Block (line-height: normal, typisch 18px)
+   um ein inline-flex-Kind mit line-height: 1 (13px). Die Strut macht
+   „Produkte“ und „Ratgeber“ höher als „Shop“, „Über uns“ usw.
+   Die Selektoren greifen nur im geöffneten Menü (Inline-Style, .is-open
+   oder .open). Desktop bleibt unverändert. Die Zeilenhöhe der Links und
+   Toggles wird nicht überschrieben (Shop: 44px-Touch-Ziele, bootstrailer:
+   17px wie die Nachbarlinks). */
+#nav .nav-center[style*="display:flex"] > .nav-dropdown,
+#nav .nav-center[style*="display: flex"] > .nav-dropdown,
+#nav .nav-center.is-open > .nav-dropdown,
+#nav .nav-center.open > .nav-dropdown,
+nav .nav-center[style*="display:flex"] > .nav-dropdown,
+nav .nav-center[style*="display: flex"] > .nav-dropdown,
+nav .nav-center.is-open > .nav-dropdown,
+nav .nav-center.open > .nav-dropdown,
+.nav-center[style*="display:flex"] > .nav-dropdown,
+.nav-center[style*="display: flex"] > .nav-dropdown,
+.nav-center.is-open > .nav-dropdown,
+.nav-center.open > .nav-dropdown {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ratgeber: der generierte Block steht als direktes Kind von body
+   und hat auf Seiten ohne .category-hub-Styling keinen Innenabstand.
+   Auf bootstrailer und ersatzteile-bootsanhaenger liegt der Block in
+   main und bleibt deshalb unberührt. */
+body > section.category-hub {
+  box-sizing: border-box;
+  padding: 40px 24px 48px;
+  margin: 0;
+}
+body > section.category-hub h2,
+body > section.category-hub ul,
+body > section.category-hub p {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 1025px) {
+  body > section.category-hub {
+    padding: 48px 80px 56px;
   }
+}
+
+/* Horizontaler Scroll für breite Vergleichstabellen, ohne das
+   Seitenlayout zu sprengen. Modelltabellen in .table-wrap bleiben
+   unverändert. */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
 }
