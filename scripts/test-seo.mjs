@@ -581,7 +581,7 @@ test('GA4 basic consent blocks Google until opt-in and keeps every tracked page 
   }
  }
  // Root- und Artikel-HTML plus Produkt-Template. 404.html und die Weiterleitungen produkte.html und karriere.html laden den Manager nicht.
- assert.equal(managedPages,115);
+ assert.equal(managedPages,116);
  assert.match(read('erfahrungen.html'),/src="\/heku-consent-v2\.js\?v=20261009-ga4"/);
  assert.doesNotMatch(read('404.html'),/heku-consent-v2|googletagmanager|gtag\(/);
  assert.doesNotMatch(read('produkte.html'),/heku-consent-v2/);
@@ -803,7 +803,7 @@ test('Ruderbootanhänger FAQ reveals its answer and the video stays within nativ
  assert.match(page,/width="576" height="1024"/);
  assert.match(page,/grid-template-columns:minmax\(0,1fr\) 320px/);
  assert.match(page,/max-width:576px/);
- assert.equal(page.match(/"duration": "PT19S"/g).length,1);
+ assert.equal((read('video-b1300-mehrstock-ruderboot.html').match(/"duration": "PT19S"/g)||[]).length,1);
  const video=fs.statSync(path.join(ROOT,'assets/video/B1300_Mehrstock_Ruderboot.mp4'));
  assert.ok(video.size>4_000_000 && video.size<=6*1024*1024, `video ${video.size} bytes`);
  const jpeg=fs.readFileSync(path.join(ROOT,'assets/video/B1300_Mehrstock_Ruderboot_poster.jpg'));
@@ -858,8 +858,38 @@ test('VideoObject uploadDate has a timezone and offer availability is a schema.o
   if(file.startsWith('artikel/') && exclusionReason(path.basename(file),read(file))!=='noindex') assert.equal(pageOffers,1,file);
  }
  assert.equal(videos,1);
- assert.equal((read('ruderbootanhaenger.html').match(/"uploadDate": "2026-10-09T12:00:00\+02:00"/g)||[]).length,1);
+ assert.equal((read('video-b1300-mehrstock-ruderboot.html').match(/"uploadDate": "2026-10-09T15:15:09\+02:00"/g)||[]).length,1);
  assert.match(read('scripts/generate-product-pages.mjs'),/availability:'https:\/\/schema\.org\/InStock'/);
+});
+test('A-139 rowing-trailer watch page has the video as main content and a complete VideoObject',()=>{
+ const file='video-b1300-mehrstock-ruderboot.html', page=read(file);
+ assert.match(page,/<title>Video: B 1300 Mehrstock-Ruderbootanhänger \| HEKU<\/title>/);
+ assert.ok(page.includes(`<link rel="canonical" href="${BASE}/${file}">`));
+ assert.equal((page.match(/<h1\b/g)||[]).length,1);
+ const videoAt=page.indexOf('<video ');
+ const h1At=page.indexOf('<h1');
+ assert.ok(videoAt>0 && h1At>videoAt, 'video must appear before the H1');
+ assert.match(page,/<video controls playsinline preload="metadata" width="576" height="1024" poster="assets\/video\/B1300_Mehrstock_Ruderboot_poster\.jpg"/);
+ assert.match(page,/src="assets\/video\/B1300_Mehrstock_Ruderboot\.mp4"/);
+ const visible=page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'');
+ assert.doesNotMatch(visible,/ohne Ton|19 Sekunden|PT19S|ca\. 6 MB/i);
+ assert.doesNotMatch(visible,/patentiert|gerichtlich bestätigt|kein anderer Hersteller/i);
+ const schemas=[...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+ const obj=schemas.find(s=>s['@type']==='VideoObject');
+ assert.ok(obj);
+ assert.equal(obj.uploadDate,'2026-10-09T15:15:09+02:00');
+ assert.equal(obj.duration,'PT19S');
+ assert.equal(obj.contentUrl,'https://heku-fahrzeugbau.de/assets/video/B1300_Mehrstock_Ruderboot.mp4');
+ assert.equal(obj.embedUrl,'https://heku-fahrzeugbau.de/video-b1300-mehrstock-ruderboot.html');
+ assert.equal(obj.thumbnailUrl,'https://heku-fahrzeugbau.de/assets/video/B1300_Mehrstock_Ruderboot_poster.jpg');
+ assert.match(obj.name,/B 1300 Mehrstock-Ruderbootanhänger/);
+ assert.ok(schemas.some(s=>s['@type']==='BreadcrumbList'));
+ assert.ok(schemas.some(s=>s['@type']==='WebPage' && s.mainEntity && s.mainEntity['@id']===obj['@id']));
+ assert.match(read('ruderbootanhaenger.html'),/href="video-b1300-mehrstock-ruderboot\.html"/);
+ assert.doesNotMatch(read('ruderbootanhaenger.html'),/"@type": "VideoObject"/);
+ assert.match(read('sitemap.xml'),/<loc>https:\/\/heku-fahrzeugbau\.de\/video-b1300-mehrstock-ruderboot\.html<\/loc>\s*<lastmod>2026-11-24<\/lastmod>/);
+ assert.equal(exclusionReason(file,page),null);
+ assert.ok(pages().includes(file));
 });
 test('Every offer has availability and every product image is an absolute URL',()=>{
  const trailers=new Set(['index.html','bootstrailer.html','motorbootanhaenger.html','segelbootanhaenger.html','jollenanhaenger.html','ruderbootanhaenger.html','bootsanhaenger-nach-mass.html',...fs.readdirSync(ROOT).filter(file=>/^bootsanhaenger-b\d+\.html$/.test(file))]);
