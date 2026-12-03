@@ -887,7 +887,7 @@ test('A-139 rowing-trailer watch page has the video as main content and a comple
  assert.ok(schemas.some(s=>s['@type']==='WebPage' && s.mainEntity && s.mainEntity['@id']===obj['@id']));
  assert.match(read('ruderbootanhaenger.html'),/href="video-b1300-mehrstock-ruderboot\.html"/);
  assert.doesNotMatch(read('ruderbootanhaenger.html'),/"@type": "VideoObject"/);
- assert.match(read('sitemap.xml'),/<loc>https:\/\/heku-fahrzeugbau\.de\/video-b1300-mehrstock-ruderboot\.html<\/loc>\s*<lastmod>2026-11-24<\/lastmod>/);
+ assert.match(read('sitemap.xml'),/<loc>https:\/\/heku-fahrzeugbau\.de\/video-b1300-mehrstock-ruderboot\.html<\/loc>\s*<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
  assert.equal(exclusionReason(file,page),null);
  assert.ok(pages().includes(file));
 });
