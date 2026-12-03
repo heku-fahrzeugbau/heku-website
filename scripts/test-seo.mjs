@@ -116,8 +116,12 @@ test('Published opening hours include the confirmed lunch break',()=>{
 
 test('Bootstrailer is the single overview and produkte.html redirects to it',()=>{
  const money=read('bootstrailer.html');
- assert.match(money,/<title>Bootstrailer &amp; Bootsanhänger ab 1\.375 € \| HEKU<\/title>/);
- assert.match(money,/Alle HEKU Bootstrailer von B 350 bis B 3500 ab 1\.375 €\. Gebaut in Bielefeld, für Motor- oder Segelboote ausrüstbar\. Wasserdichte Radnabe serienmäßig\./);
+ const title='Bootstrailer &amp; Bootsanhänger kaufen | HEKU';
+ const description='Bootsanhänger direkt vom Hersteller in Bielefeld: Modelle und Preise ab 1.375 € vergleichen. Bootstrailer mit bis zu 3.500 kg zulässigem Gesamtgewicht konfigurieren.';
+ assert.ok(money.includes('<title>'+title+'</title>'));
+ for(const key of ['property="og:title"','name="twitter:title"']) assert.ok(money.includes('<meta '+key+' content="'+title+'">'));
+ for(const key of ['name="description"','property="og:description"','name="twitter:description"']) assert.ok(money.includes('<meta '+key+' content="'+description+'">'));
+ assert.doesNotMatch(read('index.html'),/bootstrailer\.html\?q=\{search_term_string\}/);
  assert.doesNotMatch(read('produkte.html'),/heku-consent/);
  assert.match(money,/<h1 class="page-title">Bootsanhänger und Bootstrailer<br>kaufen vom Hersteller<\/h1>/);
  assert.match(money,/Kleiner Bootstrailer und leichter Bootsanhänger/);
