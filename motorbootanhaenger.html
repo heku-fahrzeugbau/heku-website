@@ -18,14 +18,24 @@
   <!-- SEO: Open Graph -->
   <meta property="og:title" content="Motorbootanhänger kaufen | individuell nach Maß | HEKU Fahrzeugbau">
   <meta property="og:description" content="Motorbootanhänger B 350 bis B 3500, nach Zuladung. Ausrüstung passend zu Rumpf und Gewicht. Ab 1.375 €.">
-  <meta property="og:image" content="https://heku-fahrzeugbau.de/bootsanhaenger.jpg">
+  <meta property="og:image" content="https://heku-fahrzeugbau.de/assets/anhaenger/HEKU_B3500.jpeg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://heku-fahrzeugbau.de/motorbootanhaenger.html">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Motorbootanhänger kaufen | HEKU ab 1.375 € | 5 J. Garantie">
   <meta name="twitter:description" content="Motorbootanhänger B 350 bis B 3500, nach Zuladung. Ab 1.375 €.">
-  <meta name="twitter:image" content="https://heku-fahrzeugbau.de/bootsanhaenger.jpg">
+  <meta name="twitter:image" content="https://heku-fahrzeugbau.de/assets/anhaenger/HEKU_B3500.jpeg">
+  <link rel="preload" as="image" href="assets/anhaenger/HEKU_B3500.webp" type="image/webp">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Motorbootanhänger kaufen | HEKU ab 1.375 € | 5 J. Garantie",
+  "url": "https://heku-fahrzeugbau.de/motorbootanhaenger.html",
+  "image": "https://heku-fahrzeugbau.de/assets/anhaenger/HEKU_B3500.jpeg"
+}
+  </script>
 
   <!-- SEO: FAQPage Schema für Rich Results -->
     <script type="application/ld+json">
@@ -306,11 +316,18 @@
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
+    .page-header-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(280px,0.85fr); gap: 48px; align-items: center; }
+    .hero-figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 18px 48px rgba(0,0,0,0.35); background: #d7d7d7; }
+    .hero-figure picture { display: block; }
+    .hero-figure img { width: 100%; height: auto; max-height: 720px; object-fit: contain; object-position: center; }
+    .hero-figure figcaption { font-size: 12px; color: rgba(255,255,255,0.5); padding: 10px 14px; background: rgba(10,10,10,0.6); }
+
     @media (max-width: 1024px) {
       nav { padding: 0 20px; }
       .nav-center { display: none; align-items: stretch; }
       .nav-burger { display: flex; }
       .page-header { padding: 56px 24px 40px; }
+      .page-header-grid { grid-template-columns: 1fr; gap: 32px; }
       .content-wrap { padding: 48px 24px; }
       .bootstyp-grid { grid-template-columns: 1fr; }
       .ft { grid-template-columns: 1fr 1fr; }
@@ -441,7 +458,8 @@
   </nav>
 
   <div class="page-header">
-    <div class="page-header-inner">
+    <div class="page-header-inner page-header-grid">
+      <div>
       <div class="breadcrumb">
         <a href="/">Startseite</a><span>›</span>
         <a href="bootstrailer.html">Bootsanhänger</a><span>›</span>
@@ -456,6 +474,14 @@
         <div><div class="stat-num">TÜV<span>-geprüft</span></div><div class="stat-lbl">CoC & TÜV-EG</div></div>
         <div><div class="stat-num">65<span>+ Jahre</span></div><div class="stat-lbl">ab Werk Bielefeld</div></div>
       </div>
+      </div>
+      <figure class="hero-figure">
+        <picture>
+          <source srcset="assets/anhaenger/HEKU_B3500.webp" type="image/webp">
+          <img src="assets/anhaenger/HEKU_B3500.jpeg" width="1600" height="710" fetchpriority="high" alt="Leerer HEKU-Bootsanhänger auf dem Kies">
+        </picture>
+        <figcaption>HEKU-Bootsanhänger auf dem Werkshof.</figcaption>
+      </figure>
     </div>
   </div>
 
