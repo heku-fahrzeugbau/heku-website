@@ -18,14 +18,24 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Maßgeschneiderter Anhänger: Bootsanhänger nach Maß | HEKU">
   <meta property="og:description" content="Anhänger und Bootsanhänger nach Maß ab 3.190 € vom Hersteller. Eigenentwickelte wasserdichte und wartungsfreie Radnabe, feuerverzinkt nach DIN EN ISO 1461.">
-  <meta property="og:image" content="https://heku-fahrzeugbau.de/bootsanhaenger.jpg">
+  <meta property="og:image" content="https://heku-fahrzeugbau.de/assets/anhaenger/B900_M.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://heku-fahrzeugbau.de/bootsanhaenger-nach-mass.html">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Maßgeschneiderter Anhänger: Bootsanhänger nach Maß | HEKU">
   <meta name="twitter:description" content="Anhänger und Bootsanhänger nach Maß ab 3.190 € vom Hersteller. Eigenentwickelte wasserdichte und wartungsfreie Radnabe, feuerverzinkt nach DIN EN ISO 1461.">
-  <meta name="twitter:image" content="https://heku-fahrzeugbau.de/bootsanhaenger.jpg">
+  <meta name="twitter:image" content="https://heku-fahrzeugbau.de/assets/anhaenger/B900_M.jpg">
+  <link rel="preload" as="image" href="assets/anhaenger/B900_M.webp" type="image/webp">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Maßgeschneiderter Anhänger: Bootsanhänger nach Maß | HEKU",
+  "url": "https://heku-fahrzeugbau.de/bootsanhaenger-nach-mass.html",
+  "image": "https://heku-fahrzeugbau.de/assets/anhaenger/B900_M.jpg"
+}
+  </script>
 
   <!-- FAQPage Schema: 10 Fragen, 1:1 identisch mit HTML-FAQ -->
   <script type="application/ld+json">
@@ -392,11 +402,18 @@
     @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
 
     /* RESPONSIVE */
+    .page-header-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(280px,0.85fr); gap: 48px; align-items: center; }
+    .hero-figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 18px 48px rgba(0,0,0,0.35); background: #d7d7d7; }
+    .hero-figure picture { display: block; }
+    .hero-figure img { width: 100%; height: auto; max-height: 720px; object-fit: contain; object-position: center; }
+    .hero-figure figcaption { font-size: 12px; color: rgba(255,255,255,0.5); padding: 10px 14px; background: rgba(10,10,10,0.6); }
+
     @media (max-width: 1024px) {
       nav { padding: 0 20px; }
       .nav-center { display: none; align-items: stretch; }
       .nav-burger { display: flex; }
       .page-header { padding: 56px 24px 40px; }
+      .page-header-grid { grid-template-columns: 1fr; gap: 32px; }
       .content-wrap { padding: 48px 24px; }
       .process-grid { grid-template-columns: repeat(2, 1fr); }
       .process-step { border-right: none; border-bottom: 1px solid var(--border); }
@@ -474,7 +491,8 @@
   </nav>
 
   <div class="page-header">
-    <div class="page-header-inner">
+    <div class="page-header-inner page-header-grid">
+      <div>
       <div class="breadcrumb">
         <a href="/">Startseite</a>
         <span>&#8250;</span>
@@ -495,6 +513,14 @@
         <div class="stat"><div class="stat-num">Inklusive</div><div class="stat-lbl">Papiere &amp; Abnahme</div></div>
         <div class="stat"><div class="stat-num">5 J.</div><div class="stat-lbl">Garantie wasserdichte Radnabe</div></div>
       </div>
+      </div>
+      <figure class="hero-figure">
+        <picture>
+          <source srcset="assets/anhaenger/B900_M.webp" type="image/webp">
+          <img src="assets/anhaenger/B900_M.jpg" width="1200" height="1143" fetchpriority="high" alt="Leerer HEKU-Bootsanhänger mit Winde und Ersatzrad auf dem Hof">
+        </picture>
+        <figcaption>HEKU-Bootsanhänger auf dem Werkshof.</figcaption>
+      </figure>
     </div>
   </div>
 
