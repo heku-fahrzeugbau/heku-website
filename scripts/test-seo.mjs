@@ -585,7 +585,7 @@ test('GA4 basic consent blocks Google until opt-in and keeps every tracked page 
   }
  }
  // Root- und Artikel-HTML plus Produkt-Template. 404.html und die Weiterleitungen produkte.html und karriere.html laden den Manager nicht.
- assert.equal(managedPages,116);
+ assert.equal(managedPages,117);
  assert.match(read('erfahrungen.html'),/src="\/heku-consent-v2\.js\?v=20261009-ga4"/);
  assert.doesNotMatch(read('404.html'),/heku-consent-v2|googletagmanager|gtag\(/);
  assert.doesNotMatch(read('produkte.html'),/heku-consent-v2/);
@@ -1295,4 +1295,56 @@ test('Insurance guide is indexable and linked from each relevant buying and regi
  assert.ok(read(slug).includes('rel="canonical" href="'+BASE+'/'+slug+'"'));
  for(const source of ['zulassung.html','gebrauchten-bootstrailer-kaufen.html','ratgeber-bootsanhaenger.html'])
    assert.ok(read(source).includes('href="'+slug+'"'),source);
+});
+test('GEO article 1 on unbraked trailers is indexable, sourced and matches model data',()=>{
+ const file='kleiner-bootsanhaenger.html', s=read(file);
+ assert.match(s,/<title>Kleiner Bootsanhänger: 350 kg oder 750 kg\? \| HEKU<\/title>/);
+ assert.match(s,/<meta name="description" content="Ungebremste HEKU-Modelle B 350, B 500 und B 750: Zuladung, Leergewicht und wie Sie das Gesamtgewicht für Boot, Motor und Ausrüstung berechnen\.">/);
+ assert.match(s,new RegExp(`<link rel="canonical" href="${BASE}/${file}">`));
+ assert.ok(s.includes(`<meta property="og:url" content="${BASE}/${file}">`));
+ assert.equal((s.match(/<h1\b/g)||[]).length,1);
+ assert.ok((s.match(/<h2\b/g)||[]).length>=5);
+ assert.doesNotMatch(s,/\[PRÜFEN/);
+ assert.doesNotMatch(s,/[\u2012\u2013\u2014\u2015\u2212]/);
+ assert.doesNotMatch(s,/patentiert|gerichtlich|kein anderer Hersteller|getestet/i);
+ assert.doesNotMatch(s,/https:\/\/www\.heku-fahrzeugbau\.de/);
+ assert.doesNotMatch(s,/maximale[n]? Bootslänge\s*(?:von|ist|:|beträgt)|max\. Bootslänge/i);
+ assert.match(s,/an der TH Hannover geprüft und von Prof\. Dr\.-Ing\. Kieper für wasserdicht erklärt/);
+ assert.match(s,/DIN EN ISO 1461/);
+ assert.match(s,/0521 200066/);
+ assert.match(s,/tel:\+49521200066/);
+ const models=JSON.parse(read('content/modelle/modelle.json'));
+ for(const name of ['B 350','B 500','B 750','B 900']){
+  const model=models.find(m=>m.name===name);
+  assert.ok(s.includes('href="'+model.slug+'"'),name);
+  assert.ok(s.includes(model.zuladung+' kg Zuladung') || s.includes(model.zuladung+' kg'),name+' zuladung');
+  assert.ok(s.includes(String(model.zgg)+' kg'),name+' zgg');
+ }
+ for(const href of [
+  'konfigurator.html','fuehrerschein.html','100kmh-regelung.html',
+  'bootsanhaenger-nach-mass.html','wasserdichte-radnabe.html',
+  'kontakt.html','technik-bootsanhaenger.html','ratgeber-bootsanhaenger.html'
+ ]) assert.ok(s.includes('href="'+href+'"'),href);
+ const schemas=[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+ assert.deepEqual(schemas.map(x=>x['@type']),['Article','BreadcrumbList','FAQPage']);
+ assert.equal(schemas[2].mainEntity.length,5);
+ const fragen=[
+  'Reicht für eine kleine Jolle immer der B 350?',
+  'Darf ich einen ungebremsten 750-kg-Anhänger mit jedem Pkw ziehen?',
+  'Was ist der Unterschied zwischen Zuladung und zulässigem Gesamtgewicht?',
+  'Wann brauche ich einen gebremsten Anhänger?',
+  'Wo frage ich das passende Modell an?'
+ ];
+ for(const frage of fragen){
+  assert.ok(s.includes(frage),frage);
+  assert.ok(schemas[2].mainEntity.some(item=>item.name===frage),frage);
+ }
+ assert.ok(pages().includes(file));
+ for(const [,href] of s.matchAll(/href="([^"]+)"/g)) {
+  if(/^(?:https?:|mailto:|tel:|#)/.test(href)) continue;
+  const local=decodeURIComponent(href.split(/[?#]/)[0]);
+  assert.ok(fs.existsSync(path.join(ROOT,local)),`${file}: missing ${local}`);
+ }
+ assert.ok(read('ratgeber-bootsanhaenger.html').includes('href="'+file+'"'));
+ assert.match(read('sitemap.xml'),new RegExp('<loc>'+BASE.replace(/\./g,'\\.')+'/'+file+'</loc>'));
 });
