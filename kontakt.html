@@ -644,10 +644,19 @@
     // Nur bekannte Modellcodes übernehmen; kein freier URL-Text im Formular.
     const modelCode = location.hash.match(/^#modell-(b[0-9]+)$/)?.[1];
     const trailerModel = !requestedModel && modelCode ? axleInquiryModels['achse-' + modelCode] : null;
-    const modelSource = trailerModel ? 'bootsanhaenger-' + modelCode + '.html' : '';
+    /* variant-keys */
+const variantLengths = {"b350-380":"3,80 m","b350-480":"4,80 m","b500-450":"4,50 m","b500-500":"5,00 m"};
+/* /variant-keys */
+    const variantKey = new URLSearchParams(location.search).get('variante') || '';
+    const variantLength = trailerModel && variantKey.startsWith(modelCode + '-') && Object.hasOwn(variantLengths, variantKey) ? variantLengths[variantKey] : '';
+    const modelSource = variantLength ? 'bootstrailer.html' : trailerModel ? 'bootsanhaenger-' + modelCode + '.html' : '';
     if (trailerModel) {
       const hint = document.getElementById('modelInquiryContext');
-      hint.textContent = 'Ihre Anfrage zum HEKU ' + trailerModel;
+      hint.textContent = 'Ihre Anfrage zum HEKU ' + trailerModel + (variantLength ? ' · Anhängerlänge ' + variantLength : '');
+      if (variantLength) document.getElementById('nachricht').placeholder = 'Welches Boot möchten Sie transportieren? Bitte nennen Sie Bootsmodell, Länge, Breite und Transportgewicht inklusive Ausrüstung.';
+      document.getElementById('formWrap').addEventListener('input', () => {
+        if (window.hekuTrack) window.hekuTrack('model_inquiry_start', { model: trailerModel, source_page: modelSource });
+      }, { once: true });
       hint.hidden = false;
       document.getElementById('betreff').value = 'Anfrage Bootsanhänger';
     }
@@ -759,6 +768,7 @@
         if (trailerModel) {
           formData.append('modell', trailerModel);
           formData.append('modellseite', modelSource);
+          if (variantLength) formData.append('anhaengerlaenge', variantLength);
         }
         formData.append('nachricht', nachricht);
         formData.append('replyto', email);
@@ -773,6 +783,7 @@
           // GA4: qualify_lead nur bei erfolgreichem Submit
           if (window.hekuTrack) {
             window.hekuTrack('qualify_lead', { lead_type: 'contact_form', form_name: 'kontaktformular', page_location: location.href });
+            if (trailerModel) window.hekuTrack('model_inquiry_submit', { model: trailerModel, source_page: modelSource });
             window.hekuTrack('contact_form_submit', { form_name: 'kontaktformular', page_location: location.href });
           }
           // Bestätigungsmail an Kunden via EmailJS REST API
@@ -793,7 +804,7 @@
               }
             })
           }).catch(() => {});
-          createHubSpotContact({ vorname, nachname, email, telefon, strasse, plz, ort, quelle: 'Kontaktformular', notiz: (trailerModel ? 'Modell: ' + trailerModel + ' | Modellseite: ' + modelSource + ' | ' : '') + 'Betreff: ' + betreff + ' | Nachricht: ' + nachricht });
+          createHubSpotContact({ vorname, nachname, email, telefon, strasse, plz, ort, quelle: 'Kontaktformular', notiz: (trailerModel ? 'Modell: ' + trailerModel + (variantLength ? ' · ' + variantLength : '') + ' | Modellseite: ' + modelSource + ' | ' : '') + 'Betreff: ' + betreff + ' | Nachricht: ' + nachricht });
           window.location.href = '/danke.html';
         } else {
           throw new Error(result && result.message ? result.message : 'Web3Forms hat die Anfrage nicht bestätigt.');
