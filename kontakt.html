@@ -800,7 +800,7 @@ const variantLengths = {"b350-380":"3,80 m","b350-480":"4,80 m","b500-450":"4,50
                 anrede: anrede,
                 vorname: vorname,
                 nachname: nachname,
-                modell: 'Kontaktanfrage: ' + betreff
+                modell: 'Kontaktanfrage: ' + betreff + (trailerModel ? ' · HEKU ' + trailerModel + (variantLength ? ', Anhängerlänge ' + variantLength : '') : '')
               }
             })
           }).catch(() => {});

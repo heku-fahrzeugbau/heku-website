@@ -398,13 +398,13 @@ test('Variantenvergleich: vier Anfragen führen passende Werkstattdaten, Preis u
   const page=read('bootstrailer.html').split('<!-- small-trailers -->')[1].split('<!-- /small-trailers -->')[0];
   const contact=read('kontakt.html'), code=contact.slice(contact.indexOf('const axleInquiryModels'),contact.indexOf('async function createHubSpotContact'));
   const check=(query,hash,ok=true)=>{
-    const fields={},events=[],sent=[],notes=[];
+    const fields={},events=[],sent=[],notes=[],mails=[];
     const values={vorname:'Test',nachname:'Person',anrede:'Frau',email:'test@example.invalid',telefon:'0521000000',plz:'33719',ort:'Bielefeld',strasse:'Test 1',nachricht:'Bootsdaten',betreff:'Anfrage'};
     const get=id=>fields[id]??={value:values[id]||'',checked:true,removeAttribute(){},checkValidity(){return true},classList:{add(){},remove(){}},addEventListener(){}};
     const loc={hash,search:query,href:'https://example.invalid/kontakt.html'};
-    const ctx={document:{getElementById:get},location:loc,window:{location:loc,hekuTrack:n=>events.push(n)},URLSearchParams,FormData,createHubSpotContact:x=>notes.push(x),fetch:async(url,opts)=>{if(opts.body instanceof FormData)sent.push(opts.body);return {ok,json:async()=>({success:ok})}}};
+    const ctx={document:{getElementById:get},location:loc,window:{location:loc,hekuTrack:n=>events.push(n)},URLSearchParams,FormData,createHubSpotContact:x=>notes.push(x),fetch:async(url,opts)=>{if(opts.body instanceof FormData)sent.push(opts.body);else if(String(url).includes('emailjs'))mails.push(JSON.parse(opts.body));return {ok,json:async()=>({success:ok})}}};
     vm.runInNewContext(code,ctx);
-    return {get,events,sent,notes,submit:()=>ctx.submitKontakt()};
+    return {get,events,sent,notes,mails,submit:()=>ctx.submitKontakt()};
   };
   return (async()=>{
     assert.equal((page.match(/<tr>/g)||[]).length,4);
@@ -417,9 +417,10 @@ test('Variantenvergleich: vier Anfragen führen passende Werkstattdaten, Preis u
         const r=check(search,hash);assert.ok(r.get('modelInquiryContext').textContent.includes(v.laenge));await r.submit();
         assert.equal(r.sent[0].get('anhaengerlaenge'),v.laenge);assert.equal(r.sent[0].get('modellseite'),'bootstrailer.html');
         assert.ok(r.notes[0].notiz.includes(v.laenge));assert.equal(r.events.filter(n=>n==='model_inquiry_submit').length,1);
+        assert.equal(r.mails.length,1);assert.equal(r.mails[0].template_params.modell,'Kontaktanfrage: Anfrage Bootsanhänger · HEKU '+m.name+', Anhängerlänge '+v.laenge);
       }
     }
-    const fail=check('?variante=b350-380','#modell-b350',false);await fail.submit();assert.ok(!fail.events.includes('model_inquiry_submit'));
-    const mismatch=check('?variante=b500-450','#modell-b350');await mismatch.submit();assert.equal(mismatch.sent[0].has('anhaengerlaenge'),false);
+    const fail=check('?variante=b350-380','#modell-b350',false);await fail.submit();assert.ok(!fail.events.includes('model_inquiry_submit'));assert.equal(fail.mails.length,0);
+    const mismatch=check('?variante=b500-450','#modell-b350');await mismatch.submit();assert.equal(mismatch.sent[0].has('anhaengerlaenge'),false);assert.equal(mismatch.mails[0].template_params.modell,'Kontaktanfrage: Anfrage Bootsanhänger · HEKU B 350');
   })();
 });
