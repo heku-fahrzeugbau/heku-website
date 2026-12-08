@@ -19,7 +19,9 @@
   .heku-wa-chat:focus-visible:not(.heku-wa-quiet) .heku-wa-hint {visibility:visible}
 }
 @media(max-width:768px) {
-  .heku-wa-chat {width:58px;height:58px;right:max(12px,env(safe-area-inset-right));top:70px}
+  .heku-wa-chat {width:58px;height:58px;right:calc(12px + env(safe-area-inset-right,0px));top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  /* Leave the existing mobile quick-contact bar accessible. */
+  body:has(.heku-sticky-cta) .heku-wa-chat {bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 }
 body:has(.heku-cc.show,.popup-overlay.visible,.cart-drawer.open,.modal-overlay.open,dialog[open],.nav-burger[aria-expanded="true"],.nav-center.is-open,.nav-center.open,.nav-center[style*="display: flex"],.nav-center[style*="display:flex"]) .heku-wa-chat {display:none}
 @media print { .heku-wa-chat {display:none} }
