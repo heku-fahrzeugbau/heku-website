@@ -1348,3 +1348,16 @@ test('GEO article 1 on unbraked trailers is indexable, sourced and matches model
  assert.ok(read('ratgeber-bootsanhaenger.html').includes('href="'+file+'"'));
  assert.match(read('sitemap.xml'),new RegExp('<loc>'+BASE.replace(/\./g,'\\.')+'/'+file+'</loc>'));
 });
+
+test('Public content shares the WhatsApp contact, technical endpoints do not', () => {
+ const include = new Set([...pages(), 'agb.html', 'datenschutz.html', 'danke.html', 'impressum.html', 'widerruf.html']);
+ const hooks = ['src="/assets/whatsapp-contact.js"', 'href="/assets/css/whatsapp-contact.css"'];
+ for (const file of include) {
+  const html = read(file);
+  for (const hook of hooks) assert.equal(html.split(hook).length - 1, 1, file);
+  assert.ok(!html.includes('href="https://wa.me/'), file + ': no duplicate inline contact');
+ }
+ for (const file of ['404.html','produkte.html','karriere.html','artikel/50238.html','heku-conversion-block.html'])
+  assert.ok(!read(file).includes('whatsapp-contact.'), file);
+ assert.ok(read('assets/whatsapp-contact.js').includes('https://wa.me/49521200066'));
+});
