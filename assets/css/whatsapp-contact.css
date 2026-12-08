@@ -1,0 +1,27 @@
+.heku-wa-chat {
+  position:fixed; z-index:190; top:78px; right:max(22px,env(safe-area-inset-right));
+  box-sizing:border-box; width:68px; height:68px; display:grid; place-items:center;
+  border:2px solid white; border-radius:50%; background:#25D366; color:white;
+  box-shadow:0 3px 14px #0004; text-decoration:none;
+}
+.heku-wa-chat::before { content:""; width:39px; height:39px; background:url("/assets/img/whatsapp-contact.svg") center/contain no-repeat; }
+.heku-wa-chat:focus-visible { outline:3px solid #111; outline-offset:3px; }
+.heku-wa-hint {
+  position:absolute; right:100%; top:50%; transform:translateY(-50%);
+  padding:10px 15px; border-radius:12px 4px 4px 12px; background:#fff; color:#17221a;
+  box-shadow:0 2px 10px #0002; font:600 14px/1.35 system-ui,sans-serif;
+  white-space:nowrap; visibility:hidden;
+}
+@media(min-width:769px) and (hover:hover) {
+  .heku-wa-chat:hover:not(.heku-wa-quiet) .heku-wa-hint {visibility:visible}
+}
+@media(min-width:769px) {
+  .heku-wa-chat:focus-visible:not(.heku-wa-quiet) .heku-wa-hint {visibility:visible}
+}
+@media(max-width:768px) {
+  .heku-wa-chat {width:58px;height:58px;right:calc(12px + env(safe-area-inset-right,0px));top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  /* Leave the existing mobile quick-contact bar accessible. */
+  body:has(.heku-sticky-cta) .heku-wa-chat {bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
+body:has(.heku-cc.show,.popup-overlay.visible,.cart-drawer.open,.modal-overlay.open,dialog[open],.nav-burger[aria-expanded="true"],.nav-center.is-open,.nav-center.open,.nav-center[style*="display: flex"],.nav-center[style*="display:flex"]) .heku-wa-chat {display:none}
+@media print { .heku-wa-chat {display:none} }

@@ -12,6 +12,8 @@
 {{HEAD}}
   <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="product-detail.css">
+  <link rel="stylesheet" href="/assets/css/whatsapp-contact.css">
+  <script defer src="/assets/whatsapp-contact.js"></script>
 </head><body>
 <!--
 THESIS: Einen echten Artikel erkennen und im bestehenden Shop auswählen, ohne zweiten Checkout.
