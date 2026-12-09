@@ -121,7 +121,7 @@ export function inquiryCatalog(root=ROOT) {
     // Dummy-Bilder: ungebremste Achse (B 350 bis B 750) und gebremste Achse mit Bremstrommeln (übrige Modelle).
     const imagePath=record.braked?'assets/produkte/achse-gebremst.jpg':'assets/produkte/achse-ungebremst.jpg';
     const imageAlt=(record.braked?'Gebremste Achse mit Bremstrommeln für HEKU Bootsanhänger ':'Ungebremste Achse für HEKU Bootsanhänger ')+model+', Beispielbild';
-    return {id,code,model,braked:record.braked,name,desc,category:'achsen',inquiry:true,imagePath,imageAlt};
+    return {id,code,model,braked:record.braked,name,desc,specs:technicalData(record,code),category:'achsen',inquiry:true,imagePath,imageAlt};
   });
 }
 // Menge 1 aus calcVersand() in shop.html. Dieselbe Funktion wie der Warenkorb,
@@ -170,6 +170,7 @@ export function renderInquiryCard(p) {
           <p class="product-cat">Achsen für Bootsanhänger <span class="product-artnr">Passend für ${e(p.model)}</span></p>
           <h2 class="product-name">${e(p.name)}</h2>
           <p class="product-desc">${e(p.desc)}</p>
+          <a class="product-details-link" href="artikel/${e(p.code)}.html" aria-label="Details: ${e(p.name)}">Artikeldetails ansehen</a>
           <div class="product-footer">
             <span class="product-price product-price-inquiry">Preis auf Anfrage</span>
             <a class="btn-add btn-inquiry" href="${href}" aria-label="Preis anfragen: ${e(p.name)}">Preis auf Anfrage</a>
@@ -233,9 +234,27 @@ export function renderProduct(p, all, shell, root=ROOT) {
     .replace(/\b(href|src)="([^"#/:][^":]*)"/g, (_,attr,value) => attr+'="/'+value+'"')
     .replace(/[ \t]+$/gm,'');
 }
+// Model-based inquiry detail: do not infer an axle SKU, load or a sale offer.
+function renderAxle(p,shell) {
+  const e=escapeHTML, url=BASE+'/artikel/'+p.code+'.html';
+  const head=`<title>${e(p.name)} | HEKU</title><link rel="canonical" href="${url}">
+  <meta name="description" content="${e(p.desc)} Preis bei HEKU anfragen.">
+  <meta name="robots" content="noindex,follow">`;
+  const rows=[{bezeichnung:'Anhängermodell',wert:'HEKU '+p.model},{bezeichnung:'Ausführung',wert:p.braked?'Gebremst':'Ungebremst'},...p.specs];
+  const main=`<main id="articleContent" class="detail-main">
+    <div role="navigation" class="detail-breadcrumb" aria-label="Brotkrümelnavigation"><a href="/">HEKU</a> / <a href="/shop.html?kategorie=achsen#shopContent">Achsen für Bootsanhänger</a> / ${e(p.model)}</div>
+    <section class="detail-hero has-photo"><div class="detail-info"><h1 id="articleTitle">${e(p.name)}</h1><p class="detail-description">${e(p.desc)}</p>
+    <div class="detail-purchase"><a class="detail-buy" href="/kontakt.html?produkt=${p.code}#formWrap">Preis anfragen</a></div></div>
+    <figure class="detail-photo"><img src="/${e(p.imagePath)}" alt="${e(p.imageAlt)}"><figcaption>Beispielbild</figcaption></figure></section>
+    <section class="detail-specs" aria-labelledby="specsTitle"><h2 id="specsTitle">Technische Daten</h2><dl>${rows.map(r=>`<div><dt>${e(r.bezeichnung)}</dt><dd>${e(r.wert)}</dd></div>`).join('')}</dl></section>
+    </main>`;
+  return shell.replace('{{HEAD}}',()=>head).replace('{{MAIN}}',()=>main)
+    .replace(/\b(href|src)="([^"#/:][^":]*)"/g, (_,attr,value)=>attr+'="/'+value+'"').replace(/[ \t]+$/gm,'');
+}
 export function generateProducts(root=ROOT) {
   const all=catalog(root), inquiries=inquiryCatalog(root), shell=fs.readFileSync(path.join(root,'scripts/templates/product-page.tpl'),'utf8');
   const planned=new Map(all.map(p=>[filename(p),renderProduct(p,all,shell,root)]));
+  for(const p of inquiries) planned.set(`artikel/${p.code}.html`, renderAxle(p,shell));
   const legacy=fs.readdirSync(root).filter(x=>/^shop-artikel-\d+\.html$/.test(x));
   if(legacy.length) throw new Error('Alte flache Artikel-URLs gefunden. Migration/Weiterleitungen bewusst planen: '+legacy.join(', '));
   const articleRoot=path.join(root,'artikel');

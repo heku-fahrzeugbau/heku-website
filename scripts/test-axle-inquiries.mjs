@@ -21,6 +21,13 @@ for(const axle of axles) {
   const card=shop.match(new RegExp(`<article class="product-card product-card-inquiry"[^>]+data-code="${axle.code}"[\\s\\S]*?</article>`))?.[0];
   assert.ok(card,`Shopkarte fehlt: ${axle.model}`);
   assert.match(card,/data-cat="achsen" data-inquiry="true"/);
+  const file='artikel/'+axle.code+'.html';
+  assert.ok(card.includes('href="'+file+'"'));
+  const detail=read(file);
+  assert.ok(detail.includes('<h1 id="articleTitle">'+axle.name+'</h1>'));
+  assert.ok(detail.includes('href="/kontakt.html?produkt='+axle.code+'#formWrap"'));
+  assert.ok(detail.includes('<dd>'+(axle.braked?'Gebremst':'Ungebremst')+'</dd>'));
+  assert.doesNotMatch(detail.match(/<main[\s\S]*?<\/main>/)[0],/Artikelnummer|Warenkorb|addToCart/);
   assert.match(card,/>Preis auf Anfrage<\/a>/);
   assert.ok(card.includes(`src="assets/produkte/${axle.braked?'achse-gebremst':'achse-ungebremst'}.jpg"`),`Achsbild falsch: ${axle.model}`);
   assert.doesNotMatch(card,/addToCart|product-price" value=|Warenkorb/);
