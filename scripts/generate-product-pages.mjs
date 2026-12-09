@@ -121,7 +121,9 @@ export function inquiryCatalog(root=ROOT) {
     // Dummy-Bilder: ungebremste Achse (B 350 bis B 750) und gebremste Achse mit Bremstrommeln (übrige Modelle).
     const imagePath=record.braked?'assets/produkte/achse-gebremst.jpg':'assets/produkte/achse-ungebremst.jpg';
     const imageAlt=(record.braked?'Gebremste Achse mit Bremstrommeln für HEKU Bootsanhänger ':'Ungebremste Achse für HEKU Bootsanhänger ')+model+', Beispielbild';
-    return {id,code,model,braked:record.braked,name,desc,specs:technicalData(record,code),category:'achsen',inquiry:true,imagePath,imageAlt};
+    const shared=record.daten_wie ? records.find(other=>other.code===record.daten_wie) : record;
+    if(!shared || (record.daten_wie && (shared.daten_wie || !shared.technische_daten || record.technische_daten || shared.braked!==record.braked))) throw new Error('Ungueltige gemeinsame Achsdaten: '+code);
+    return {id,code,model,braked:record.braked,name,desc,specs:technicalData(shared,code),category:'achsen',inquiry:true,imagePath,imageAlt};
   });
 }
 // Menge 1 aus calcVersand() in shop.html. Dieselbe Funktion wie der Warenkorb,
