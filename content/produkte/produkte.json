@@ -6,7 +6,11 @@
     "name": "Windenstand mit Winde 1:2",
     "description": "Für Boote bis 500 kg",
     "price": "295.00",
-    "image": "assets/produkte/produkt-1.jpg"
+    "image": "assets/produkte/produkt-1.jpg",
+    "technische_daten": [
+      {"bezeichnung": "Befestigung", "wert": "Klemmung mit U-Bügelschrauben"},
+      {"bezeichnung": "Rahmenprofil", "wert": "60 × 60 mm (quadratisch)"}
+    ]
   },
   {
     "id": 2,
@@ -15,7 +19,11 @@
     "name": "Windenstand mit Winde 1:3",
     "description": "Für Boote bis 1.500 kg",
     "price": "385.00",
-    "image": "assets/produkte/produkt-2.jpg"
+    "image": "assets/produkte/produkt-2.jpg",
+    "technische_daten": [
+      {"bezeichnung": "Befestigung", "wert": "Klemmung mit U-Bügelschrauben"},
+      {"bezeichnung": "Rahmenprofil", "wert": "70 × 70 mm (quadratisch)"}
+    ]
   },
   {
     "id": 3,
@@ -24,7 +32,11 @@
     "name": "Windenstand mit Winde 1:8",
     "description": "Für Boote bis 2.500 kg",
     "price": "495.00",
-    "image": "assets/produkte/produkt-3.jpg"
+    "image": "assets/produkte/produkt-3.jpg",
+    "technische_daten": [
+      {"bezeichnung": "Befestigung", "wert": "Klemmung mit U-Bügelschrauben"},
+      {"bezeichnung": "Rahmenprofil", "wert": "70 × 70 mm (quadratisch)"}
+    ]
   },
   {
     "id": 4,
@@ -33,7 +45,11 @@
     "name": "Windenstand mit Winde und Masthalter 1:2",
     "description": "Mit Masthalter",
     "price": "385.00",
-    "image": "assets/produkte/produkt-4.jpg"
+    "image": "assets/produkte/produkt-4.jpg",
+    "technische_daten": [
+      {"bezeichnung": "Befestigung", "wert": "Klemmung mit U-Bügelschrauben"},
+      {"bezeichnung": "Rahmenprofil", "wert": "70 × 70 mm (quadratisch)"}
+    ]
   },
   {
     "id": 5,
@@ -42,7 +58,11 @@
     "name": "Windenstand mit Winde und Masthalter 1:3",
     "description": "Mit Masthalter",
     "price": "445.00",
-    "image": "assets/produkte/produkt-5.jpg"
+    "image": "assets/produkte/produkt-5.jpg",
+    "technische_daten": [
+      {"bezeichnung": "Befestigung", "wert": "Klemmung mit U-Bügelschrauben"},
+      {"bezeichnung": "Rahmenprofil", "wert": "70 × 70 mm (quadratisch)"}
+    ]
   },
   {
     "id": 6,
