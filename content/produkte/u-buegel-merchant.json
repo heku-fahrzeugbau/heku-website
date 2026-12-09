@@ -1,6 +1,6 @@
 {
   "ready": false,
-  "availability": null,
-  "brand": null,
+  "availability": "in_stock",
+  "brand": "HEKU",
   "noManufacturerIdentifiers": false
 }
