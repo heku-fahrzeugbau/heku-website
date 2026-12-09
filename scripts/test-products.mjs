@@ -156,6 +156,16 @@ test('Technical data renders only for articles that define it and extends Produc
  assert.deepEqual(product.additionalProperty,expected.map(row=>({'@type':'PropertyValue',name:row.bezeichnung,value:row.wert})));
  assert.equal(schema(html)['@graph'][1]['@type'],'BreadcrumbList');
  for(const p of all.filter(x=>x.sku!=='85027')) {
+  if (['50200','50201','50202','50203','50204'].includes(p.sku)) {
+   const n=p.sku==='50200'?60:70;
+   const rows=[{bezeichnung:'Befestigung',wert:'Klemmung mit U-Bügelschrauben'},{bezeichnung:'Rahmenprofil',wert:n+' × '+n+' mm (quadratisch)'}];
+   const page=read(filename(p));
+   assert.deepEqual(p.specs,rows);
+   for(const r of rows) assert.ok(page.includes('<dt>'+r.bezeichnung+'</dt><dd>'+r.wert+'</dd>'));
+   assert.deepEqual(schema(page)['@graph'][0].additionalProperty,rows.map(r=>({'@type':'PropertyValue',name:r.bezeichnung,value:r.wert})));
+   assert.equal(schema(page)['@graph'][0].offers.availability,'https://schema.org/InStock');
+   continue;
+  }
   assert.deepEqual(p.specs,[]);
   const page=read(filename(p));
   assert.doesNotMatch(page,/class="detail-specs"|id="specsTitle"/,p.sku);
