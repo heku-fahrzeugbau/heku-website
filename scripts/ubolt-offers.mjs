@@ -13,7 +13,7 @@ export function boltOffers(root=ROOT) {
  const image='assets/produkte/u-buegel/'+id+'.png';
  if(!fs.existsSync(path.join(root,image)))throw Error('Fehlendes Bild '+image);
  const title='U-Bügelschraube '+m+' – '+b+' × '+l+' mm, Gewindelänge '+g+' mm';
- const url=BASE+'/shop.html?buegel='+id+'#u-buegel';
+ const url=BASE+'/artikel/u-buegel-'+m.toLowerCase()+'.html?buegel='+id;
  const desc='Ein U-Bügel ohne Mutter und Unterlegscheibe. Innenbreite '+b+' mm, Innenlänge '+l+' mm, Gewindelänge '+g+' mm. Gewinde '+m+'.';
  return {id:'UB-'+id,title,desc,url,image:BASE+'/'+image,size:m+' / '+b+' × '+l+' mm / G '+g+' mm',price:(Number(cents)/100).toFixed(2)+' EUR',shipping};
  });

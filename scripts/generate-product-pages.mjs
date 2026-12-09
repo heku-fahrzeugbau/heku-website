@@ -1,3 +1,4 @@
+import {boltFamilies} from './ubolt-families.mjs';
 // content/produkte/produkte.json is the ONLY source of public product data.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -257,6 +258,8 @@ export function generateProducts(root=ROOT) {
   const all=catalog(root), inquiries=inquiryCatalog(root), shell=fs.readFileSync(path.join(root,'scripts/templates/product-page.tpl'),'utf8');
   const planned=new Map(all.map(p=>[filename(p),renderProduct(p,all,shell,root)]));
   for(const p of inquiries) planned.set(`artikel/${p.code}.html`, renderAxle(p,shell));
+  const families=boltFamilies(fs.readFileSync(path.join(root,'shop.html'),'utf8'),shell,{shippingDetails:shippingSchema(calcShopVersand([{cat:'u-buegel',qty:1}],root)),hasMerchantReturnPolicy:accessoryReturnPolicy});
+  for(const f of families)planned.set(f.file,f.html);
   const legacy=fs.readdirSync(root).filter(x=>/^shop-artikel-\d+\.html$/.test(x));
   if(legacy.length) throw new Error('Alte flache Artikel-URLs gefunden. Migration/Weiterleitungen bewusst planen: '+legacy.join(', '));
   const articleRoot=path.join(root,'artikel');
@@ -267,15 +270,16 @@ export function generateProducts(root=ROOT) {
   const grid=/(      <div class="product-grid" id="productGrid">\r?\n)[\s\S]*?(      <\/div>\r?\n      <p id="shopEmpty")/;
   if(!grid.test(shop)) throw new Error('Produktbereich in shop.html nicht gefunden. Abbruch statt unvollständigem Katalog.');
   const eol=shop.includes('\r\n')?'\r\n':'\n';
-  const cards=[...all.map(renderProductCard),...inquiries.map(renderInquiryCard)].join('\n').replace(/\n/g,eol)
+  const cards=[...all.map(renderProductCard),...families.map(f=>f.card),...inquiries.map(renderInquiryCard)].join('\n').replace(/\n/g,eol)
     // Preserve the established mixed line ending before generated detail links.
     .replace(/(<p class="product-desc">[^<]*<\/p>)\r\n/g,'$1\n');
   shop=shop.replace(grid,`$1${cards}${eol}$2`)
-    .replace(/(<div class="shop-count" id="shopCount" role="status" aria-live="polite">)[^<]*(<\/div>)/,`$1${all.length+inquiries.length} Artikel$2`);
+    .replace(/(<div class="shop-count" id="shopCount" role="status" aria-live="polite">)[^<]*(<\/div>)/,`$1${all.length+inquiries.length+families.length} Artikel$2`);
   planned.set('shop.html',shop);
   for(const [key,[file,label]] of Object.entries(categories)) {
     const links=all.filter(p=>p.category===key).map(p=>`<li><a href="${filename(p)}">${escapeHTML(p.name)}, Art. ${p.sku}${p.desc?' · '+escapeHTML(p.desc):''}</a></li>`).join('\n');
-    const block=`<!-- generated-product-links -->\n<section class="category-related" id="kategorie-artikel"><h2>Artikel: ${escapeHTML(label)}</h2><ul>${links}</ul></section>\n<!-- /generated-product-links -->`;
+    const familyLinks=key==='sonstiges'?families.map(f=>`<li><a href="${f.file}">${f.title}</a></li>`).join(''):'';
+    const block=`<!-- generated-product-links -->\n<section class="category-related" id="kategorie-artikel"><h2>Artikel: ${escapeHTML(label)}</h2><ul>${links}${familyLinks}</ul></section>\n<!-- /generated-product-links -->`;
     let s=fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n');
     s=s.replace(/\s*<!-- generated-product-links -->[\s\S]*?<!-- \/generated-product-links -->/g,'');
     s=s.replace('</main>','\n'+block+'\n</main>');
@@ -288,12 +292,12 @@ export function generateProducts(root=ROOT) {
     const original=fs.readFileSync(path.join(root,file),'utf8');
     const eol=original.includes('\r\n')?'\r\n':'\n';
     const links=Object.entries(categories).map(([key,[target,label]])=>{
-      const count=all.filter(p=>p.category===key).length;
+      const count=all.filter(p=>p.category===key).length+(key==='sonstiges'?families.length:0);
       return `<li><a href="${target}">${escapeHTML(label)}</a>: ${count} ${count===1?'Artikel':'Artikel'}</li>`;
     }).join('')+`<li><a href="shop.html?kategorie=achsen#shopContent">Achsen für Bootsanhänger</a>: ${inquiries.length} Artikel</li>`;
     const body=file==='ersatzteile-bootsanhaenger.html'
-      ? `<h2>Ersatzteile nach Baugruppe auswählen</h2><p>Wählen Sie zuerst die Baugruppe. Auf jeder Kategorieseite finden Sie Auswahlhinweise und die zugehörigen Artikel.</p><ul>${links}</ul><div class="category-actions"><a class="category-primary" href="shop.html">Alle ${all.length+inquiries.length} Artikel im HEKU-Shop ansehen</a></div>`
-      : `<h2>Ersatzteile und Zubehör für Bootsanhänger</h2><ul>${links}</ul><p><a href="shop.html">Alle ${all.length+inquiries.length} Artikel im HEKU-Shop ansehen</a></p><p><a href="ersatzteile-bootsanhaenger.html">Ersatzteil-Ratgeber und alle Kategorien im Überblick</a></p>`;
+      ? `<h2>Ersatzteile nach Baugruppe auswählen</h2><p>Wählen Sie zuerst die Baugruppe. Auf jeder Kategorieseite finden Sie Auswahlhinweise und die zugehörigen Artikel.</p><ul>${links}</ul><div class="category-actions"><a class="category-primary" href="shop.html">Alle ${all.length+inquiries.length+families.length} Artikel im HEKU-Shop ansehen</a></div>`
+      : `<h2>Ersatzteile und Zubehör für Bootsanhänger</h2><ul>${links}</ul><p><a href="shop.html">Alle ${all.length+inquiries.length+families.length} Artikel im HEKU-Shop ansehen</a></p><p><a href="ersatzteile-bootsanhaenger.html">Ersatzteil-Ratgeber und alle Kategorien im Überblick</a></p>`;
     const block=[
       '<!-- generated-category-links -->',
       `<section class="category-hub" id="ersatzteile-kategorien">${body}</section>`,

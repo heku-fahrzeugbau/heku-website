@@ -267,7 +267,7 @@ test('Generator idempotence, price update, lastmod and fail-closed invalid/remov
     fs.mkdirSync(path.join(root,'artikel'),{recursive:true});
     fs.mkdirSync(path.join(root,'assets/produkte'),{recursive:true});
     fs.mkdirSync(path.join(root,'content/produkte'),{recursive:true});
-    for(const f of ['shop.html','sitemap.xml',productDataFile,inquiryDataFile,'scripts/templates/product-page.tpl','artikel/50238.html',...Object.values(categories).map(x=>x[0]),...categoryHubs,...JSON.parse(read(inquiryDataFile)).map(p=>`artikel/${p.code}.html`),...all.map(filename)]) fs.copyFileSync(path.join(ROOT,f),path.join(root,f));
+    for(const f of ['shop.html','sitemap.xml',productDataFile,inquiryDataFile,'scripts/templates/product-page.tpl','artikel/50238.html','artikel/u-buegel-m10.html','artikel/u-buegel-m12.html',...Object.values(categories).map(x=>x[0]),...categoryHubs,...JSON.parse(read(inquiryDataFile)).map(p=>`artikel/${p.code}.html`),...all.map(filename)]) fs.copyFileSync(path.join(ROOT,f),path.join(root,f));
     for(const f of fs.readdirSync(path.join(ROOT,'assets/produkte')).filter(x=>/^produkt-\d+\.(?:jpg|jpeg|png|webp)$/i.test(x))) fs.copyFileSync(path.join(ROOT,'assets/produkte',f),path.join(root,'assets/produkte',f));
     for(const f of ['achse-ungebremst.jpg','achse-gebremst.jpg']) fs.copyFileSync(path.join(ROOT,'assets/produkte',f),path.join(root,'assets/produkte',f));
     assert.deepEqual(generateProducts(root).changed,[]);
@@ -491,6 +491,7 @@ test('Merchant feed shipping matches calcVersand and trailers are pickup only',(
  for(const file of fs.readdirSync(path.join(ROOT,'artikel')).filter(f=>f.endsWith('.html'))) {
   const page=read('artikel/'+file);
   if(page.includes('noindex') || !page.includes('"@type":"Product"')) continue;
+  if(schema(page)["@type"]==="ProductGroup"){for(const v of schema(page).hasVariant)assert.ok(xml.includes("<g:id>"+v.sku+"</g:id>"));continue;}
   assert.match(xml, new RegExp(`<g:id>${file.replace(/\.html$/,'')}</g:id>`), file);
  }
  assert.doesNotMatch(read('sitemap.xml'), /merchant-feed/);
@@ -514,6 +515,7 @@ test('Every accessory Product JSON-LD has a non-empty description',()=>{
  for(const file of articleFiles) {
   const page=read('artikel/'+file);
   if(page.includes('noindex')||!page.includes('"@type":"Product"')) continue;
+  if(schema(page)['@type']==='ProductGroup'){for(const v of schema(page).hasVariant)assert.ok(v.description.trim());continue;}
   const product=schema(page)['@graph'][0];
   assert.equal(product['@type'],'Product',file);
   assert.equal(typeof product.description,'string',file);

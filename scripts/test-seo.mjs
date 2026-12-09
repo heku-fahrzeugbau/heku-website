@@ -585,7 +585,7 @@ test('GA4 basic consent blocks Google until opt-in and keeps every tracked page 
   }
  }
  // Root- und Artikel-HTML plus Produkt-Template. 404.html und die Weiterleitungen produkte.html und karriere.html laden den Manager nicht.
- assert.equal(managedPages,117+13); // includes model-specific axle inquiry details
+ assert.equal(managedPages,117+13+2); // includes model-specific axle inquiry details
  assert.match(read('erfahrungen.html'),/src="\/heku-consent-v2\.js\?v=20261009-ga4"/);
  assert.doesNotMatch(read('404.html'),/heku-consent-v2|googletagmanager|gtag\(/);
  assert.doesNotMatch(read('produkte.html'),/heku-consent-v2/);
@@ -859,7 +859,7 @@ test('VideoObject uploadDate has a timezone and offer availability is a schema.o
     for(const value of Object.values(node)) if(value&&typeof value==='object') stack.push(value);
    }
   }
-  if(file.startsWith('artikel/') && exclusionReason(path.basename(file),read(file))!=='noindex') assert.equal(pageOffers,1,file);
+  if(file.startsWith('artikel/') && exclusionReason(path.basename(file),read(file))!=='noindex') assert.equal(pageOffers,file==='artikel/u-buegel-m10.html'?6:file==='artikel/u-buegel-m12.html'?4:1,file);
  }
  assert.equal(videos,1);
  assert.equal((read('video-b1300-mehrstock-ruderboot.html').match(/"uploadDate": "2026-10-09T15:15:09\+02:00"/g)||[]).length,1);
@@ -1074,7 +1074,7 @@ test('Merchant listings: Google-supported availability, image, return policy and
    }
   }
  }
- assert.equal(accessories,55); assert.equal(trailers,14); assert.equal(priced,69);
+ assert.equal(accessories,65); assert.equal(trailers,14); assert.equal(priced,79);
  // Organization-weite Rückgaberichtlinie hängt am selben Knoten wie das LocalBusiness (#organization).
  const org=[...read('index.html').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(b=>JSON.parse(b[1])).find(d=>d['@type']==='Organization');
  assert.equal(org['@id'],'https://heku-fahrzeugbau.de/#organization');
