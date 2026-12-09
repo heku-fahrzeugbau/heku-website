@@ -978,5 +978,17 @@ const variantLengths = {"b350-380":"3,80 m","b350-480":"4,80 m","b500-450":"4,50
 })();
 </script>
 
+<script type="module">
+if(new URLSearchParams(location.search).has('buegelmass')){
+ const {boltInquirySizes,inquiryKey}=await import('/assets/u-buegel-anfragemasse.mjs');
+ const params=new URLSearchParams(location.search), qty=Number(params.get('menge'));
+ for(const [thread,sizes] of Object.entries(boltInquirySizes)) for(const [b,l] of sizes){
+  if(params.get('buegelmass')!==inquiryKey(thread,b,l))continue;
+  const n=Number.isInteger(qty)&&qty>=1&&qty<=999?qty:1;
+  document.querySelector('#betreff').value='Anfrage Zubehör / Ersatzteile';
+  document.querySelector('#nachricht').value=`Bitte senden Sie mir ein Angebot für ${n} Stück U-Bügelschrauben ${thread}, Breite × Länge: ${b} × ${l} mm. Bitte bestätigen Sie Gewindelänge, Preis und Versandkosten.`;
+ }
+}
+</script>
 </body>
 </html>

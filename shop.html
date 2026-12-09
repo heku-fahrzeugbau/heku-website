@@ -1230,11 +1230,11 @@
           </div>
         </div>
       </article>
-      <article class="product-card bolt-family" data-family="M10" id="u-buegel-m10">
+      <article class="product-card bolt-family" data-family="M10" data-inquiry-sizes="83 × 60 mm · 103 × 60 mm · 124 × 60 mm · 62 × 80 mm · 73 × 95 mm · 72 × 100 mm · 62 × 120 mm · 73 × 125 mm · 42 × 180 mm · 42 × 280 mm · 42 × 290 mm · 42 × 320 mm" id="u-buegel-m10">
         <div class="product-img"><img src="/assets/img/u-buegel-schema.svg" alt="Maßzeichnung U-Bügel M10" loading="lazy"></div>
         <div class="product-body"><p class="product-cat">Sonstiges</p><h2 class="product-name">U-Bügelschraube M10</h2><p class="product-desc">Eckiger U-Bügel mit M10-Gewinde. Einzeln, ohne Mutter und Unterlegscheibe.</p>
         <a class="product-details-link" href="/artikel/u-buegel-m10.html">Artikeldetails ansehen</a><div class="product-footer"><span class="product-price">ab 4,70 €</span><a class="btn-add" href="/artikel/u-buegel-m10.html">Maße wählen</a></div></div></article>
-      <article class="product-card bolt-family" data-family="M12" id="u-buegel-m12">
+      <article class="product-card bolt-family" data-family="M12" data-inquiry-sizes="45 × 90 mm" id="u-buegel-m12">
         <div class="product-img"><img src="/assets/img/u-buegel-schema.svg" alt="Maßzeichnung U-Bügel M12" loading="lazy"></div>
         <div class="product-body"><p class="product-cat">Sonstiges</p><h2 class="product-name">U-Bügelschraube M12</h2><p class="product-desc">Eckiger U-Bügel mit M12-Gewinde. Einzeln, ohne Mutter und Unterlegscheibe.</p>
         <a class="product-details-link" href="/artikel/u-buegel-m12.html">Artikeldetails ansehen</a><div class="product-footer"><span class="product-price">ab 6,63 €</span><a class="btn-add" href="/artikel/u-buegel-m12.html">Maße wählen</a></div></div></article>
@@ -1653,7 +1653,7 @@
     const families=document.querySelectorAll('#productGrid .bolt-family');
     for(const card of families){
       const m=card.dataset.family, options=boltOptions.filter(o=>o.parentElement.label===m);
-      card.hidden=!(cat==='alle'||cat==='sonstiges') || !options.some(o=>(card.textContent+' u-buegelschraube '+o.textContent).toLocaleLowerCase('de').includes(query));
+      card.hidden=!(cat==='alle'||cat==='sonstiges') || !options.some(o=>(card.textContent+' '+card.dataset.inquirySizes+' u-buegelschraube '+o.textContent).toLocaleLowerCase('de').includes(query));
       if(!card.hidden)count++;
     }
     document.getElementById('shopCount').textContent=count+' von '+(productCards.length+families.length)+' Artikeln';
