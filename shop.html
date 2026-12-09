@@ -360,7 +360,7 @@
     @media (max-height: 500px) { .cart-head, .cart-foot { padding-top: 8px; padding-bottom: 8px; } .cart-mwst { margin-bottom: 8px; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
-<style>.product-details-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:14px;color:#B8000B;margin-bottom:8px}.product-details-link:focus-visible{outline:3px solid #B8000B;outline-offset:3px}</style>
+<style>#u-buegel form{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:12px 0}#u-buegel label{display:grid;gap:4px}#u-buegel select,#u-buegel input{padding:9px;font:inherit;max-width:100%}#buegelQty{width:5em}#u-buegel p{margin:8px 0}#boltQuote:not([hidden]){display:block;margin:10px 0;text-decoration:underline}.product-details-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:14px;color:#B8000B;margin-bottom:8px}.product-details-link:focus-visible{outline:3px solid #B8000B;outline-offset:3px}</style>
   <link rel="stylesheet" href="/assets/css/whatsapp-contact.css">
   <script defer src="/assets/whatsapp-contact.js"></script>
 </head>
@@ -505,6 +505,14 @@
 <li><a href="beleuchtung-bootsanhaenger.html">Beleuchtung</a></li>
 <li><a href="weiteres-bootsanhaenger-zubehoer.html">Weiteres Zubehör</a></li>
 <li><a href="shop.html?kategorie=achsen#shopContent">Achsen für Bootsanhänger</a></li></ul></details>
+      <details class="category-guides" id="u-buegel"><summary>U-Bügelschrauben M10 und M12 – Maße und Preise</summary>
+        <p>Einzelstück ohne Mutter und Unterlegscheibe. B = Innenbreite, L = Innenlänge, G = Gewindelänge.</p>
+        <a href="/assets/img/u-buegel-messhilfe.svg">Maßzeichnung ansehen</a>
+        <form id="buegelForm"><label>Variante (B × L · G) <select id="buegelVar"><optgroup label="M10"><option value="20001" data-cent="470">M10 · 45 × 130 mm · G 25 mm</option><option value="20002" data-cent="470">M10 · 42 × 140 mm · G 30 mm</option><option value="20003" data-cent="540">M10 · 42 × 160 mm · G 30 mm</option><option value="20004" data-cent="492">M10 · 42 × 200 mm · G 30 mm</option><option value="20005" data-cent="480">M10 · 42 × 210 mm · G 30 mm</option><option value="20006" data-cent="500">M10 · 42 × 220 mm · G 30 mm</option></optgroup><optgroup label="M12"><option value="20007" data-cent="663">M12 · 45 × 110 mm · G 30 mm</option><option value="20008" data-cent="700">M12 · 42 × 125 mm · G 30 mm</option><option value="20009" data-cent="750">M12 · 42 × 145 mm · G 30 mm</option><option value="20010" data-cent="800">M12 · 42 × 165 mm · G 30 mm</option></optgroup></select></label>
+        <label>Stückzahl <input id="buegelQty" type="number" min="1" max="999" step="1" required value="1"></label>
+        <strong id="buegelPreis" aria-live="polite"></strong><button class="btn-add" type="submit">In den Warenkorb</button></form>
+        <p>Versand innerhalb Deutschlands: 1–10 Bügel zusammen 9,76 € inkl. Verpackung und MwSt. M10 und M12 sind kombinierbar. Bei mehr als 10 Bügeln oder zusammen mit anderen Artikeln erstellen wir vor der Bestellung ein Versandangebot.</p>
+      </details>
       <div class="shop-header">
         <div class="shop-count" id="shopCount" role="status" aria-live="polite">68 Artikel</div>
         <div class="shop-search" data-shop-enhancement hidden>
@@ -1424,6 +1432,7 @@
       </div>
       <div class="cart-mwst">Inkl. 19% MwSt. · Versand nach Deutschland</div>
       <p class="cart-mwst">Für Zubehör-Bestellungen aus dem Online-Shop gilt eine Lieferzeit von in der Regel 3 bis 7 Werktagen nach Zahlungseingang.</p>
+      <a id="boltQuote" href="mailto:info@heku-fahrzeugbau.de" hidden>Unverbindliches Versandangebot per E-Mail anfragen</a>
       <button class="btn-checkout" id="checkoutBtn" onclick="openCheckout()" disabled>Zur Bestellung →</button>
     </div>
   </div>
@@ -1594,6 +1603,19 @@
     preis: card.querySelector('data.product-price') ? Number(card.querySelector('data.product-price').value) : null
   }));
 
+  const boltOptions = [...document.querySelectorAll('#buegelVar option')];
+  const boltProducts = boltOptions.map(o=>({id:Number(o.value),artnr:null,cat:'u-buegel',name:'U-Bügelschraube '+o.textContent,preis:Number(o.dataset.cent)/100}));
+  PRODUKTE.push(...boltProducts);
+  const boltSelect=document.getElementById('buegelVar');
+  const boltPrice=()=>document.getElementById('buegelPreis').textContent=fmt(boltProducts[boltSelect.selectedIndex].preis)+' / Stück inkl. MwSt.';
+  if(location.hash==='#u-buegel')document.getElementById('u-buegel').open=true;
+  boltPrice();boltSelect.addEventListener('change',boltPrice);
+  document.getElementById('buegelForm').addEventListener('submit',ev=>{
+    ev.preventDefault();const p=boltProducts[boltSelect.selectedIndex],n=document.getElementById('buegelQty').valueAsNumber;
+    if(!Number.isInteger(n)||n<1||n>999)return;
+    const prev=cart.find(x=>x.id===p.id);if(prev)prev.qty+=n;else cart.push({...p,qty:n});
+    updateCartUI();if(!document.getElementById('cartDrawer').classList.contains('open'))toggleCart();
+  });
   // ─── STATE ──────────────────────────────────────────────────────────────────
   // Only article IDs and quantities persist for navigation in this tab.
   // Prices and descriptions always come from the current HTML catalog.
@@ -1633,8 +1655,12 @@
       card.hidden = !matches;
       if (matches) count++;
     });
-    document.getElementById('shopCount').textContent = count + ' von ' + PRODUKTE.length + ' Artikeln';
-    document.getElementById('shopEmpty').hidden = count !== 0;
+    const boltPanel=document.getElementById('u-buegel');
+    const boltMatches=(cat==='alle'||cat==='sonstiges') && boltProducts.some(p=>(p.name+' u-buegelschraube').toLocaleLowerCase('de').includes(query));
+    boltPanel.hidden=!boltMatches;
+    if(query && boltMatches)boltPanel.open=true;
+    document.getElementById('shopCount').textContent = count + ' von ' + productCards.length + ' Artikeln';
+    document.getElementById('shopEmpty').hidden = count !== 0 || boltMatches;
   }
 
   function catLabel(cat) {
@@ -1650,6 +1676,12 @@
   //               1 Stützrad=20€, 2 Kiel/Stützrollen=20€, Rest ab 3 Stück → x2
   function calcVersand(cartItems) {
     if (cartItems.length === 0) return 0;
+    const bolts=cartItems.filter(i=>i.cat==='u-buegel');
+    if (bolts.length) {
+      // Only a single S parcel containing up to ten U-bolts is approved.
+      if (bolts.length!==cartItems.length || bolts.reduce((n,i)=>n+i.qty,0)>10) return null;
+      return Math.round((470+350)*119/100)/100;
+    }
 
     let versand = 0;
 
@@ -1762,8 +1794,10 @@
     countEl.textContent = count;
     countEl.classList.toggle('hidden', count === 0);
     document.getElementById('cartTotal').textContent = fmt(total);
-    document.getElementById('cartVersand').textContent = cart.length === 0 ? '-' : fmt(versand);
-    document.getElementById('checkoutBtn').disabled = cart.length === 0;
+    document.getElementById('cartVersand').textContent = cart.length === 0 ? '-' : versand===null ? 'Angebot erforderlich' : fmt(versand);
+    const quote=document.getElementById('boltQuote');quote.hidden=versand!==null;
+    if(versand===null){quote.href='mailto:info@heku-fahrzeugbau.de?subject='+encodeURIComponent('Versandangebot für meinen Warenkorb')+'&body='+encodeURIComponent('Bitte senden Sie mir ein Angebot für folgende Artikel mit Versand innerhalb Deutschlands:\n'+cart.map(i=>i.qty+' × '+i.name).join('\n'));}
+    document.getElementById('checkoutBtn').disabled = cart.length === 0 || versand===null;
 
     const itemsEl = document.getElementById('cartItems');
     if (cart.length === 0) {
@@ -1771,7 +1805,7 @@
     } else {
       itemsEl.innerHTML = cart.map(i => `
         <div class="cart-item">
-          <div class="cart-item-img" style="overflow:hidden;"><img src="assets/produkte/produkt-${i.id}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"><svg style="display:none;" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><rect x="2" y="8" width="20" height="10" rx="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+          <div class="cart-item-img" style="overflow:hidden;"><img src="${i.cat==='u-buegel'?'/assets/img/u-buegel-messhilfe.svg':'assets/produkte/produkt-'+i.id+'.jpg'}" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"><svg style="display:none;" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><rect x="2" y="8" width="20" height="10" rx="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
           <div class="cart-item-info">
             <div class="cart-item-name">${i.name}</div>
             <div class="cart-item-price">${fmt(i.preis)} / Stück</div>
@@ -1816,7 +1850,7 @@
   }
 
   function openCheckout() {
-    if (orderSubmitting || cart.length === 0) return;
+    if (orderSubmitting || cart.length === 0 || calcVersand(cart)===null) return;
     const orderBtn = document.getElementById('orderBtn');
     orderBtn.disabled = false;
     orderBtn.textContent = 'Zahlungspflichtig bestellen';
@@ -1848,7 +1882,7 @@
   }
 
   async function submitOrder() {
-    if (orderSubmitting || cart.length === 0) return;
+    if (orderSubmitting || cart.length === 0 || calcVersand(cart)===null) return;
     const anrede  = document.getElementById('co-anrede').value;
     const vorname = document.getElementById('co-vorname').value.trim();
     const nachname= document.getElementById('co-nachname').value.trim();
@@ -1934,7 +1968,7 @@
     const versand = calcVersand(cart);
     const gesamtMitVersand = total + versand;
     const bestellungText = cart.map(i => `${i.name} ×${i.qty} = ${fmt(i.preis * i.qty)}`).join('\n');
-    const bestellungTextMail = cart.map(i => '[Art.' + i.artnr + '] ' + i.name + ' x' + i.qty + ' = ' + fmt(i.preis * i.qty)).join(', ');
+    const bestellungTextMail = cart.map(i => (i.artnr ? '[Art.' + i.artnr + '] ' : '') + i.name + ' x' + i.qty + ' = ' + fmt(i.preis * i.qty)).join(', ');
 
     const orderController = new AbortController();
     const orderTimeout = setTimeout(() => orderController.abort(), 20000);

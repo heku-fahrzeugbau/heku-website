@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="620" viewBox="0 0 720 620" role="img" aria-labelledby="t d">
+<title id="t">U-Bügel: Innenmaße und Gewindelänge</title><desc id="d">Schematischer eckiger U-Bügel. B zwischen den inneren Schenkelflächen, L vom inneren Bügelgrund bis zum freien Ende, G vom freien Ende bis zum Gewindeende.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 4 0 8Z" fill="#075a71"/></marker><pattern id="threads" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2l12 -4 M-2 10l12 -4" stroke="#525d6b" fill="none" stroke-width="1.5"/></pattern></defs>
+<rect width="720" height="620" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#192531">
+<text x="40" y="52" font-weight="700" font-size="29">U-Bügelschraube · Messhilfe</text>
+<text x="40" y="82" font-size="17">M10 / M12 · eckige Bauform als Beispiel · nicht maßstäblich</text>
+<path d="M243 174 V392 Q243 413 264 413 H436 Q457 413 457 392 V174" fill="none" stroke="#27313b" stroke-width="23"/>
+<path d="M243 174 V392 Q243 413 264 413 H436 Q457 413 457 392 V174" fill="none" stroke="#c6ced5" stroke-width="19"/>
+<g fill="url(#threads)" stroke="#27313b" stroke-width="1.4"><rect x="232" y="174" width="22" height="78"/><rect x="446" y="174" width="22" height="78"/></g>
+<g fill="none" stroke="#5795a6" stroke-width="1.2"><path d="M254 172V119 M446 172V119 M226 174H148 M263 401.5H148 M472 174H538 M472 252H538"/></g>
+<g fill="none" stroke="#075a71" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"><path d="M254 132H446"/><path d="M163 174V401.5"/><path d="M523 174V252"/></g>
+<g font-size="25" font-weight="bold" fill="#075a71"><text x="350" y="124" text-anchor="middle">B</text><text x="150" y="296" text-anchor="end">L</text><text x="535" y="222">G</text></g>
+<path d="M40 457H680" stroke="#c7cfd4"/>
+<g font-size="19"><text x="40" y="495"><tspan font-weight="bold">B · Innenbreite</tspan> — lichter Abstand zwischen den Schenkeln</text><text x="40" y="534"><tspan font-weight="bold">L · Innenlänge</tspan> — vom inneren Bügelgrund bis zum freien Ende</text><text x="40" y="573"><tspan font-weight="bold">G · Gewindelänge</tspan> — vom freien Ende bis zum Gewindeende</text></g></g></svg>
