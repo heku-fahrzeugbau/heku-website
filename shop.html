@@ -508,6 +508,7 @@
       <details class="category-guides" id="u-buegel"><summary>U-Bügelschrauben M10 und M12 – Maße und Preise</summary>
         <p>Einzelstück ohne Mutter und Unterlegscheibe. B = Innenbreite, L = Innenlänge, G = Gewindelänge.</p>
         <a href="/assets/img/u-buegel-messhilfe.svg">Maßzeichnung ansehen</a>
+        <img id="buegelBild" src="/assets/produkte/u-buegel/20001.png" alt="Maßbezogene Illustration der ausgewählten U-Bügelschraube" width="145" height="145" loading="lazy">
         <form id="buegelForm"><label>Variante (B × L · G) <select id="buegelVar"><optgroup label="M10"><option value="20001" data-cent="470">M10 · 45 × 130 mm · G 25 mm</option><option value="20002" data-cent="470">M10 · 42 × 140 mm · G 30 mm</option><option value="20003" data-cent="540">M10 · 42 × 160 mm · G 30 mm</option><option value="20004" data-cent="492">M10 · 42 × 200 mm · G 30 mm</option><option value="20005" data-cent="480">M10 · 42 × 210 mm · G 30 mm</option><option value="20006" data-cent="500">M10 · 42 × 220 mm · G 30 mm</option></optgroup><optgroup label="M12"><option value="20007" data-cent="663">M12 · 45 × 110 mm · G 30 mm</option><option value="20008" data-cent="700">M12 · 42 × 125 mm · G 30 mm</option><option value="20009" data-cent="750">M12 · 42 × 145 mm · G 30 mm</option><option value="20010" data-cent="800">M12 · 42 × 165 mm · G 30 mm</option></optgroup></select></label>
         <label>Stückzahl <input id="buegelQty" type="number" min="1" max="999" step="1" required value="1"></label>
         <strong id="buegelPreis" aria-live="polite"></strong><button class="btn-add" type="submit">In den Warenkorb</button></form>
@@ -1607,7 +1608,19 @@
   const boltProducts = boltOptions.map(o=>({id:Number(o.value),artnr:null,cat:'u-buegel',name:'U-Bügelschraube '+o.textContent,preis:Number(o.dataset.cent)/100}));
   PRODUKTE.push(...boltProducts);
   const boltSelect=document.getElementById('buegelVar');
-  const boltPrice=()=>document.getElementById('buegelPreis').textContent=fmt(boltProducts[boltSelect.selectedIndex].preis)+' / Stück inkl. MwSt.';
+  const boltPrice=()=>{
+    const p=boltProducts[boltSelect.selectedIndex];
+    document.getElementById('buegelPreis').textContent=fmt(p.preis)+' / Stück inkl. MwSt.';
+    document.getElementById('buegelBild').src='/assets/produkte/u-buegel/'+p.id+'.png';
+    document.getElementById('buegelBild').alt='Maßbezogene Illustration: '+p.name;
+  };
+  const boltParam=new URLSearchParams(location.search).get('buegel');
+  if(boltOptions.some(o=>o.value===boltParam)){
+    boltSelect.value=boltParam;document.getElementById('u-buegel').open=true;
+  }
+  boltSelect.addEventListener('change',()=>{
+    const url=new URL(location.href);url.searchParams.set('buegel',boltSelect.value);url.hash='u-buegel';history.replaceState(null,'',url);
+  });
   if(location.hash==='#u-buegel')document.getElementById('u-buegel').open=true;
   boltPrice();boltSelect.addEventListener('change',boltPrice);
   document.getElementById('buegelForm').addEventListener('submit',ev=>{

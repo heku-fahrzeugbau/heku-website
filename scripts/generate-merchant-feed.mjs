@@ -1,6 +1,7 @@
 // Shop-Artikel: Versand ist calcVersand aus shop.html fuer die Menge 1.
 // Bootsanhaenger B 350–B 3500: Abholung im Werk, ohne Versandpreis.
 import fs from 'node:fs';
+import {boltOffers} from './ubolt-offers.mjs';
 import path from 'node:path';
 import { ROOT, BASE } from './generate-sitemap.mjs';
 import { catalog, filename, unitShippingEuro } from './generate-product-pages.mjs';
@@ -74,11 +75,27 @@ function trailerItem(m) {
   ].join('\n');
 }
 
+function boltItems(root) {
+  const cfg=JSON.parse(fs.readFileSync(path.join(root,'content/produkte/u-buegel-merchant.json'),'utf8'));
+  if(!cfg.ready) return [];
+  if(!['in_stock','out_of_stock'].includes(cfg.availability)) throw Error('Bestand der U-Bügel unbestätigt');
+  const e=xmlEscape;
+  return boltOffers(root).map(o=>`    <item>
+      <title>${e(o.title)}</title><link>${e(o.url)}</link><description>${e(o.desc)}</description>
+      <g:id>${o.id}</g:id><g:item_group_id>HEKU-UBUEGEL</g:item_group_id>
+      <g:title>${e(o.title)}</g:title><g:description>${e(o.desc)}</g:description>
+      <g:link>${e(o.url)}</g:link><g:image_link>${e(o.image)}</g:image_link>
+      <g:size>${e(o.size)}</g:size><g:google_product_category>632</g:google_product_category>
+      <g:condition>new</g:condition><g:availability>${cfg.availability}</g:availability>
+      <g:price>${o.price}</g:price>${cfg.brand?'\n      <g:brand>'+e(cfg.brand)+'</g:brand>':''}${cfg.noManufacturerIdentifiers?'\n      <g:identifier_exists>no</g:identifier_exists>':''}
+      <g:shipping><g:country>DE</g:country><g:price>${o.shipping}</g:price></g:shipping>
+    </item>`);
+}
 export function renderFeed(products, trailers, root=ROOT) {
   const e = xmlEscape;
   const items = [
     ...products.map(p => accessoryItem(p, root)),
-    ...trailers.filter(m => m.preisAb !== null).map(trailerItem)
+    ...trailers.filter(m => m.preisAb !== null).map(trailerItem), ...boltItems(root)
   ].join('\n');
   const channelDescription = 'Shop-Artikel mit Versand in Deutschland und Bootsanhänger zur Abholung im Werk Bielefeld.';
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>HEKU Shop</title>\n    <link>${BASE}/shop.html</link>\n    <description>${e(channelDescription)}</description>\n${items}\n  </channel>\n</rss>\n`;
@@ -94,5 +111,5 @@ export function generateFeed(root=ROOT) {
     fs.writeFileSync(target, xml);
     changed.push('merchant-feed.xml');
   }
-  return {products, trailers, count: products.length + trailers.filter(m => m.preisAb !== null).length, changed};
+  return {products, trailers, count: (xml.match(/<item>/g)||[]).length, changed};
 }

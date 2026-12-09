@@ -423,11 +423,13 @@ test('Merchant feed shipping matches calcVersand and trailers are pickup only',(
  const ids=[...xml.matchAll(/<g:id>([^<]+)<\/g:id>/g)].map(m=>m[1]);
  const items=[...xml.matchAll(/<item>[\s\S]*?<\/item>/g)].map(m=>m[0]);
  const itemById=id=>items.find(block=>block.includes(`<g:id>${id}</g:id>`));
- assert.deepEqual(ids, [...all.map(p=>p.sku), ...trailers.map(m=>m.name.replace(/\s+/g,''))]);
- assert.equal(ids.length,68);
+ const boltCfg=JSON.parse(read('content/produkte/u-buegel-merchant.json'));
+ const boltIds=boltCfg.ready?Array.from({length:10},(_,i)=>'UB-'+(20001+i)):[];
+ assert.deepEqual(ids, [...all.map(p=>p.sku), ...trailers.map(m=>m.name.replace(/\s+/g,'')), ...boltIds]);
+ assert.equal(ids.length,68+boltIds.length);
  assert.doesNotMatch(xml,/<g:gtin>|<g:sale_price>/);
  assert.equal((xml.match(/<g:mpn>[^<]+<\/g:mpn>/g)||[]).length,68);
- assert.equal((xml.match(/<g:identifier_exists>no<\/g:identifier_exists>/g)||[]).length,68);
+ assert.equal((xml.match(/<g:identifier_exists>no<\/g:identifier_exists>/g)||[]).length,68+(boltCfg.noManufacturerIdentifiers?boltIds.length:0));
  assert.doesNotMatch(xml,/motorbootanhaenger\.html|segelbootanhaenger\.html|jollenanhaenger\.html|ruderbootanhaenger\.html|index\.html/);
  const shop=read('shop.html');
  const src=shop.match(/function calcVersand\(cartItems\) \{[\s\S]*?return versand;[\s\S]*?\}/);
