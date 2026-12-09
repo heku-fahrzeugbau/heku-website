@@ -508,7 +508,7 @@
       <details class="category-guides" id="u-buegel"><summary>HEKU U-Bügelschrauben M10 und M12 – Maße wählen und bestellen</summary>
         <p>Marke: HEKU · Alle zehn Varianten auf Lager. Einzelstück ohne Mutter und Unterlegscheibe. B = Innenbreite, L = Innenlänge, G = Gewindelänge.</p>
         <a href="/assets/img/u-buegel-messhilfe.svg">Maßzeichnung ansehen</a>
-        <img id="buegelBild" src="/assets/produkte/u-buegel/20001.png" alt="Maßbezogene Illustration der ausgewählten U-Bügelschraube" width="145" height="145" loading="lazy">
+        <img id="buegelBild" src="/assets/img/u-buegel-masse/20001.svg" alt="Maßzeichnung M10: Innenbreite 45 mm, Innenlänge 130 mm, Gewindelänge 25 mm" width="360" height="320" style="display:block;max-width:100%;height:auto" loading="lazy">
         <form id="buegelForm"><label>Variante (B × L · G) <select id="buegelVar"><optgroup label="M10"><option value="20001" data-cent="470">M10 · 45 × 130 mm · G 25 mm</option><option value="20002" data-cent="470">M10 · 42 × 140 mm · G 30 mm</option><option value="20003" data-cent="540">M10 · 42 × 160 mm · G 30 mm</option><option value="20004" data-cent="492">M10 · 42 × 200 mm · G 30 mm</option><option value="20005" data-cent="480">M10 · 42 × 210 mm · G 30 mm</option><option value="20006" data-cent="500">M10 · 42 × 220 mm · G 30 mm</option></optgroup><optgroup label="M12"><option value="20007" data-cent="663">M12 · 45 × 110 mm · G 30 mm</option><option value="20008" data-cent="700">M12 · 42 × 125 mm · G 30 mm</option><option value="20009" data-cent="750">M12 · 42 × 145 mm · G 30 mm</option><option value="20010" data-cent="800">M12 · 42 × 165 mm · G 30 mm</option></optgroup></select></label>
         <label>Stückzahl <input id="buegelQty" type="number" min="1" max="999" step="1" required value="1"></label>
         <strong id="buegelPreis" aria-live="polite"></strong><button class="btn-add" type="submit">In den Warenkorb</button></form>
@@ -1611,8 +1611,8 @@
   const boltPrice=()=>{
     const p=boltProducts[boltSelect.selectedIndex];
     document.getElementById('buegelPreis').textContent=fmt(p.preis)+' / Stück inkl. MwSt.';
-    document.getElementById('buegelBild').src='/assets/produkte/u-buegel/'+p.id+'.png';
-    document.getElementById('buegelBild').alt='Maßbezogene Illustration: '+p.name;
+    document.getElementById('buegelBild').src='/assets/img/u-buegel-masse/'+p.id+'.svg';
+    document.getElementById('buegelBild').alt='Maßzeichnung (Innenbreite × Innenlänge, G = Gewindelänge): '+p.name;
   };
   const boltParam=new URLSearchParams(location.search).get('buegel');
   if(boltOptions.some(o=>o.value===boltParam)){

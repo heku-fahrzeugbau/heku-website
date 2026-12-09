@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="320" viewBox="0 0 360 320" role="img" aria-labelledby="t description">
+<title id="t">U-Bügel M10: B 42 mm, L 220 mm, G 30 mm</title>
+<desc id="description">Innenbreite zwischen den Schenkeln, Innenlänge vom inneren Bügelgrund bis zum freien Ende, Gewindelänge vom freien Ende bis zum Gewindeauslauf. Schematische Darstellung.</desc>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse"><path d="M0 0L8 3.5 0 7Z" fill="#075a71"/></marker><pattern id="thread" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M-1 4L7 1" stroke="#424c55"/></pattern></defs>
+<rect width="360" height="320" fill="white"/>
+<path d="M156.36 70V262.55Q156.36 274.55 168.36 274.55H191.64Q203.64 274.55 203.64 262.55V70" fill="none" stroke="#48535a" stroke-width="9.09"/>
+<g fill="url(#thread)" style="background:white"><path d="M151.82 70h9.09V97.27h-9.09Z M199.09 70h9.09V97.27h-9.09Z" fill="#c6ced5"/><path d="M151.82 70h9.09V97.27h-9.09Z M199.09 70h9.09V97.27h-9.09Z"/></g>
+<path d="M160.91 68V35 M199.09 68V35 M151.82 70H77 M180 270H77 M208.18 70H282 M208.18 97.27H282" fill="none" stroke="#598593" stroke-dasharray="3 2"/>
+<g fill="none" stroke="#075a71" stroke-width="1.7" marker-start="url(#arrow)" marker-end="url(#arrow)"><path d="M160.91 42H199.09"/><path d="M84 70V270"/><path d="M275 70V97.27"/></g>
+<g fill="#075a71" font-family="Arial,sans-serif" font-weight="bold" font-size="17" text-anchor="middle"><text x="180" y="29">B 42 mm</text><text x="76" y="175" text-anchor="end">L 220 mm</text><text x="283" y="88.64" text-anchor="start">G 30 mm</text></g>
+<text x="180" y="309" text-anchor="middle" fill="#414b53" font-family="Arial,sans-serif" font-size="15">M10 · Maßskizze</text>
+</svg>
