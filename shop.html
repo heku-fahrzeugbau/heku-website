@@ -1231,11 +1231,11 @@
         </div>
       </article>
       <article class="product-card bolt-family" data-family="M10" id="u-buegel-m10">
-        <div class="product-img"><img src="/assets/img/u-buegel-masse/20001.svg" alt="Maßzeichnung U-Bügel M10" loading="lazy"></div>
+        <div class="product-img"><img src="/assets/img/u-buegel-schema.svg" alt="Maßzeichnung U-Bügel M10" loading="lazy"></div>
         <div class="product-body"><p class="product-cat">Sonstiges</p><h2 class="product-name">U-Bügelschraube M10</h2><p class="product-desc">Eckiger U-Bügel mit M10-Gewinde. Einzeln, ohne Mutter und Unterlegscheibe.</p>
         <a class="product-details-link" href="/artikel/u-buegel-m10.html">Artikeldetails ansehen</a><div class="product-footer"><span class="product-price">ab 4,70 €</span><a class="btn-add" href="/artikel/u-buegel-m10.html">Maße wählen</a></div></div></article>
       <article class="product-card bolt-family" data-family="M12" id="u-buegel-m12">
-        <div class="product-img"><img src="/assets/img/u-buegel-masse/20007.svg" alt="Maßzeichnung U-Bügel M12" loading="lazy"></div>
+        <div class="product-img"><img src="/assets/img/u-buegel-schema.svg" alt="Maßzeichnung U-Bügel M12" loading="lazy"></div>
         <div class="product-body"><p class="product-cat">Sonstiges</p><h2 class="product-name">U-Bügelschraube M12</h2><p class="product-desc">Eckiger U-Bügel mit M12-Gewinde. Einzeln, ohne Mutter und Unterlegscheibe.</p>
         <a class="product-details-link" href="/artikel/u-buegel-m12.html">Artikeldetails ansehen</a><div class="product-footer"><span class="product-price">ab 6,63 €</span><a class="btn-add" href="/artikel/u-buegel-m12.html">Maße wählen</a></div></div></article>
       <article class="product-card product-card-inquiry" id="artikel-1001" data-id="1001" data-code="achse-b350" data-cat="achsen" data-inquiry="true">
@@ -1802,7 +1802,7 @@
     } else {
       itemsEl.innerHTML = cart.map(i => `
         <div class="cart-item">
-          <div class="cart-item-img" style="overflow:hidden;"><img src="${i.cat==='u-buegel'?'/assets/img/u-buegel-messhilfe.svg':'assets/produkte/produkt-'+i.id+'.jpg'}" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"><svg style="display:none;" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><rect x="2" y="8" width="20" height="10" rx="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+          <div class="cart-item-img" style="overflow:hidden;"><img src="${i.cat==='u-buegel'?'/assets/img/u-buegel-schema.svg':'assets/produkte/produkt-'+i.id+'.jpg'}" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"><svg style="display:none;" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><rect x="2" y="8" width="20" height="10" rx="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
           <div class="cart-item-info">
             <div class="cart-item-name">${i.name}</div>
             <div class="cart-item-price">${fmt(i.preis)} / Stück</div>

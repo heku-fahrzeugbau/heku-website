@@ -2,8 +2,7 @@
  const select=document.querySelector('#buegelVar'), qty=document.querySelector('#buegelQty'), form=document.querySelector('#boltOrder');
  const url=new URL(location.href), wanted=url.searchParams.get('buegel');
  if([...select.options].some(o=>o.value===wanted)) select.value=wanted;
- function render(){const o=select.selectedOptions[0],img=document.querySelector('#buegelBild');
- img.src='/assets/img/u-buegel-masse/'+o.value+'.svg';img.alt='Maßzeichnung: '+o.textContent;
+ function render(){const o=select.selectedOptions[0];
  document.querySelector('#buegelPreis').textContent=(Number(o.dataset.cent)/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});}
  render();select.addEventListener('change',()=>{render();url.searchParams.set('buegel',select.value);history.replaceState(null,'',url);});
  form.querySelector('button').disabled=false;
