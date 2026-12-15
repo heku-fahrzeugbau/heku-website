@@ -50,10 +50,10 @@
     "preisAb": "3190.00", "zulassung": "CoC", "tempo100": { "option": 140 }, "lichtleiste": "+ 1,55 m",
     "bootstypen": ["Motorboot", "Kabinenboot"],
     "abgrenzung": "Der B 900 ist der Einstieg in die gebremsten Einachser. Wiegt Ihr Boot mehr als ca. 660 kg, ist der B 1100 mit ca. 815 kg Zuladung die nächste Stufe.",
-    "intro": "Der HEKU B 900 ist der kleinste gebremste Einachser der B-Serie: 900 kg zulässiges Gesamtgewicht, Auflaufbremse mit Rückfahrautomatik und Einzelradfederung für Motorboote und Kabinenboote, die für einen ungebremsten Anhänger zu schwer sind.",
-    "title": "Bootsanhänger 900 kg gebremst | HEKU B 900 | HEKU",
+    "intro": "Der HEKU B 900 ist der kleinste gebremste Einachser der B-Serie und die nächste Stufe nach dem ungebremsten B 750. Wiegt Ihr Boot mit Motor, Tank und Ausrüstung mehr als ca. 620 kg, bietet der B 900 mit 900 kg zulässigem Gesamtgewicht ca. 660 kg Zuladung. Er hat eine Auflaufbremse mit Rückfahrautomatik und Einzelradfederung und wird mit Betriebserlaubnis (CoC) geliefert, Tempo 100 ist optional mit Radstoßdämpfer-Paket. Auflagen, Rollen und Stützen richten sich nach Ihrem Boot, der Anhänger ist für Motor- oder Segelboote ausrüstbar.",
+    "title": "Bootstrailer gebremst 900 kg | HEKU B 900",
     "h1": "HEKU B 900: gebremster Bootsanhänger 900 kg",
-    "description": "Gebremster Einachser, 900 kg zGG, ca. 660 kg Zuladung, Rückfahrautomatik, CoC. Tempo 100 optional. Ab 3.190 €, auf Bestellung in ca. 2 bis 3 Wochen.",
+    "description": "Zu schwer für 750 kg ungebremst? Der HEKU B 900 ist der kleinste gebremste Einachser: 900 kg zGG, ca. 660 kg Zuladung, Rückfahrautomatik, CoC. Ab 3.190 €.",
     "bilder": [
       { "src": "assets/anhaenger/B900_M.jpg", "webp": "assets/anhaenger/B900_M.webp", "width": 1200, "height": 1143, "alt": "HEKU Bootsanhänger B 900 mit Kielrollen", "beispiel": false },
       { "src": "assets/anhaenger/B900_2.jpg", "webp": "assets/anhaenger/B900_2.webp", "width": 1600, "height": 877, "alt": "HEKU Bootsanhänger B 900 mit Auflageböcken", "beispiel": false }
@@ -120,10 +120,10 @@
     "preisAb": "4655.00", "zulassung": "CoC", "tempo100": { "option": 280 }, "lichtleiste": "+ 1,55 m",
     "bootstypen": ["schwere Motoryacht", "schwere Segelyacht"],
     "abgrenzung": "Der B 2000 ist das kleinste Tandem-Modell. Wiegt Ihr Boot mehr als ca. 1.610 kg, ist der B 2500 mit bis zu 2.000 kg Zuladung die nächste Stufe.",
-    "intro": "Der HEKU B 2000 ist der Einstieg in die Tandem-Bootsanhänger: zwei gebremste Achsen, 2.000 kg zulässiges Gesamtgewicht und bis zu 1.610 kg Zuladung für schwere Motor- und Segelyachten. Zwei Achsen sorgen für ruhigen Geradeauslauf.",
-    "title": "Tandem-Bootsanhänger 2.000 kg | HEKU B 2000 | HEKU",
-    "h1": "HEKU B 2000: Tandem-Bootsanhänger 2.000 kg",
-    "description": "Tandem-Bootsanhänger, 2.000 kg zGG, bis 1.610 kg Zuladung, 6,60 m, CoC. Tempo 100 optional. Ab 4.655 €, Fertigung auf Bestellung.",
+    "intro": "Der HEKU B 2000 ist der Einstieg in die Tandem-Bootstrailer der B-Serie: zwei gebremste Achsen, 2.000 kg zulässiges Gesamtgewicht und ca. 1.610 kg Zuladung. Die Auflaufbremse hat eine Rückfahrautomatik, die Grundlänge beträgt 6,60 m, längere Ausführungen gibt es gegen Aufpreis. Der B 2000 wird mit Betriebserlaubnis (CoC) geliefert, Tempo 100 ist optional mit Radstoßdämpfer-Paket. Auflagen, Rollen und Stützen richten sich nach Ihrem Boot, der Anhänger ist für Motor- oder Segelboote ausrüstbar.",
+    "title": "Tandem-Bootstrailer 2.000 kg, gebremst | HEKU B 2000",
+    "h1": "HEKU B 2000: gebremster Tandem-Bootsanhänger 2.000 kg",
+    "description": "Einstieg in die HEKU Tandem-Bootstrailer: zwei gebremste Achsen, 2.000 kg zGG, ca. 1.610 kg Zuladung, Auflaufbremse mit Rückfahrautomatik, CoC. Ab 4.655 €.",
     "bilder": [
       { "src": "assets/anhaenger/B2000_1.webp", "alt": "HEKU B 2000 Tandem-Bootsanhänger mit Rollen im Originalfoto", "beispiel": false },
       { "src": "assets/anhaenger/B2000_Segelboot.jpg", "alt": "HEKU B 2000 mit Segelboot-Ausstattung im Originalfoto", "beispiel": false },
