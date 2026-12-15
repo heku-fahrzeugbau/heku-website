@@ -6,6 +6,7 @@ import path from 'node:path';
 import { ROOT, BASE } from './generate-sitemap.mjs';
 import { escapeHTML } from './generate-product-pages.mjs';
 import { committedAvailabilityStarts } from './availability-starts.mjs';
+import { applyToHtml as applyBetriebsferienHtml } from './betriebsferien.mjs';
 
 export const modelDataFile = 'content/modelle/modelle.json';
 export const modelTemplate = 'scripts/templates/model-page.tpl';
@@ -409,7 +410,8 @@ export function generateModels(root = ROOT) {
   hub = hub.replace(headAnchor, ['  <!-- generated-model-jsonld -->', '  <script type="application/ld+json">', jsonForScript(renderHubSchema(all)).replace(/\n/g, eol), '  </script>', '  <!-- /generated-model-jsonld -->', ''].join(eol) + headAnchor);
   planned.set(modelHub, hub);
   const changed = [];
-  for (const [file, content] of planned) {
+  for (const [file, plannedContent] of planned) {
+    const content = applyBetriebsferienHtml(plannedContent);
     const target = path.join(root, file);
     if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== content) { fs.writeFileSync(target, content); changed.push(file); }
   }
