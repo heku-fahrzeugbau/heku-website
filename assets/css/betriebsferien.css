@@ -1,0 +1,89 @@
+/* Betriebsferien-Hinweisbalken (eingebunden ueber scripts/betriebsferien.mjs).
+   --ferien-h ist die Hoehe des Balkens. Startwerte ohne JavaScript siehe Media Queries. Das Skript setzt danach die gemessene Hoehe. */
+:root {
+  --ferien-h: 36px;
+}
+/* Zwei Zeilen zwischen 400 px und ca. 660 px (groessere Schrift ab 481 px). */
+@media (max-width: 659.98px) {
+  :root {
+    --ferien-h: 56px;
+  }
+}
+/* Zwei Zeilen unter 400 px. */
+@media (max-width: 399.98px) {
+  :root {
+    --ferien-h: 51px;
+  }
+}
+/* Auf sehr schmalen Geraeten unter 300 px drei Zeilen. */
+@media (max-width: 299.98px) {
+  :root {
+    --ferien-h: 69px;
+  }
+}
+html.heku-betriebsferien-vorbei {
+  --ferien-h: 0px;
+}
+.heku-betriebsferien {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 230;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 16px;
+  background: var(--schwarz, var(--ink, CanvasText));
+  color: var(--bg, var(--white, Canvas));
+  border-bottom: 2px solid var(--rot, var(--red, Canvas));
+  font-family: var(--font-body, var(--body, inherit));
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+.heku-betriebsferien p {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  max-width: none;
+}
+.heku-betriebsferien-vorbei .heku-betriebsferien {
+  display: none;
+}
+@media (max-width: 480px) {
+  .heku-betriebsferien {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+/* Der Balken ist fixiert, weil position: sticky unter 768 px durch
+   overflow-x: hidden auf html/body nicht kleben wuerde. Deshalb ruecken der
+   Seiteninhalt (padding-top am body), fixierte bzw. klebende Kopfzeilen, das
+   mobile Menue und der WhatsApp-Button um die Balkenhoehe nach unten. */
+html:not(.heku-betriebsferien-vorbei) body:has(> .heku-betriebsferien) {
+  padding-top: var(--ferien-h);
+}
+html:not(.heku-betriebsferien-vorbei) body:has(.heku-betriebsferien) :is(nav, #nav) {
+  top: var(--ferien-h);
+}
+html:not(.heku-betriebsferien-vorbei) body:has(.heku-betriebsferien) .nav-center[style*="position:fixed"] {
+  top: calc(64px + var(--ferien-h)) !important;
+}
+html:not(.heku-betriebsferien-vorbei) body:has(.heku-betriebsferien) .nav-center.open {
+  top: calc(64px + var(--ferien-h));
+}
+@media (min-width: 769px) {
+  html:not(.heku-betriebsferien-vorbei) body:has(.heku-betriebsferien) .heku-wa-chat {
+    top: calc(78px + var(--ferien-h));
+  }
+}
+/* Nur bootstrailer.html (klebende Kopfzeile nav#nav[aria-label="Hauptnavigation"]): unter 768 px
+   klebt sie wegen overflow-x: hidden nicht und wird durch top doppelt nach unten geschoben.
+   Deshalb dort top 0. Die Kopfzeile wird spaeter in einem eigenen Patch vereinheitlicht. */
+@media (max-width: 768px) {
+  html:not(.heku-betriebsferien-vorbei) body:has(.heku-betriebsferien) nav#nav[aria-label="Hauptnavigation"] {
+    top: 0;
+  }
+}

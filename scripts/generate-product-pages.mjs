@@ -5,6 +5,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { ROOT, BASE } from './generate-sitemap.mjs';
+import { applyToHtml as applyBetriebsferienHtml, excluded as betriebsferienAusnahmen } from './betriebsferien.mjs';
 
 export const categories = {
   winden: ['windenstaende-winden.html', 'Windenstände & Winden'],
@@ -312,7 +313,8 @@ export function generateProducts(root=ROOT) {
   }
   // Validate everything before changing any file. Only content changes are written.
   const changed=[];
-  for(const [file,content] of planned) {
+  for(const [file,plannedContent] of planned) {
+    const content=betriebsferienAusnahmen.has(file)?plannedContent:applyBetriebsferienHtml(plannedContent);
     const target=path.join(root,file);
     if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==content) { fs.mkdirSync(path.dirname(target),{recursive:true}); fs.writeFileSync(target,content); changed.push(file); }
   }
