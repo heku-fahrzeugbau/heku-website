@@ -1377,3 +1377,24 @@ test('Windenstand-Kategorie: Auswahlhilfe stimmt mit Artikeldaten überein',()=>
   assert.ok(article.includes('<dt>Befestigung</dt><dd>Klemmung mit U-Bügelschrauben</dd>'),sku);
  }
 });
+
+
+test('GSC-Wachstumspaket: belegte Auswahlhilfe und interne Ziele',()=>{
+ const rows=read('bootsmodell-verzeichnis.html');
+ const vr6=rows.match(/<tr id="boot-bayliner-vr6-cuddy-ob">([^\r\n]+)<\/tr>/)?.[1];
+ assert.ok(vr6);
+ assert.match(vr6,/Bayliner VR6 Cuddy OB/);
+ assert.match(vr6,/BL-VR6-Cuddy-Outboard-Owners-Manual\.pdf#page=15/);
+ assert.match(vr6,/<td>6,85 m<\/td><td>2,43 m<\/td><td>1\.850 kg trocken inkl\. Motor laut Handbuch<\/td>/);
+ assert.match(vr6,/bootsanhaenger-b3000\.html.*Prüfvorschlag.*Transportgewicht/);
+ const rollers=read('kielrollen-stuetzrollen.html');
+ assert.match(rollers,/name="description" content="Kielrollen mit Halter für Bootsanhänger: passende Ausführungen für Vierkant- und Rundrohr in 60 oder 70 mm/);
+ assert.match(rollers,/Kantenlänge messen, am Rundrohr den Außendurchmesser/);
+ for(const code of [50217,50218,50220,50221]){
+  assert.ok(rollers.includes('href="artikel/'+code+'.html"'),String(code));
+  assert.ok(read('artikel/'+code+'.html').includes('Artikelnummer '+code));
+ }
+ const hu=read('tuev-bootsanhaenger.html');
+ assert.match(hu,/Lohnt sich die Reparatur nicht mehr\? <a href="bootstrailer\.html#modelle">/);
+ assert.match(read('bootstrailer.html'),/\bid="modelle"/);
+});
