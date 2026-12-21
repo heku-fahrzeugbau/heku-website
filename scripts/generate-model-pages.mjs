@@ -302,7 +302,7 @@ ${figures.join('\n')}
       <ul>
 ${m.bootstypen.map(b => `        <li>${e(b)}</li>`).join('\n')}
       </ul>
-      <p class="body-text" style="margin-top:16px;">Entscheidend ist das Gesamtgewicht des Bootes von höchstens ca. ${e(kg(m.zuladung))}. ${e(m.abgrenzung)}${['B 350', 'B 750'].includes(m.name) ? ' Welches der ungebremsten Modelle B 350, B 500 oder B 750 passt, zeigt der Ratgeber <a href="kleiner-bootsanhaenger.html">Kleiner Bootsanhänger: 350 kg oder 750 kg?</a>.' : ''}${m.name === 'B 1300' ? ' Für Rudervereine gibt es den <a href="ruderbootanhaenger.html">Ruderbootanhänger auf Basis B 1300</a>. Mehrere Optimisten oder Jollen stehen auf der Seite <a href="mehrstockanhaenger-optimisten-jollen.html">Mehrstockanhänger</a>.' : ''}</p>
+      <p class="body-text" style="margin-top:16px;">${m.laengen.length > 1 ? `Entscheidend ist das Gewicht des reisefertigen Bootes. Zuladung je nach Rahmenlänge: ${m.laengen.map(v => `ca. ${e(kg(v.zuladung))} bei ${e(v.laenge)}`).join(' oder ')}.` : `Entscheidend ist das Gesamtgewicht des Bootes von höchstens ca. ${e(kg(m.zuladung))}.`} ${e(m.abgrenzung)}${['B 350', 'B 750'].includes(m.name) ? ' Welches der ungebremsten Modelle B 350, B 500 oder B 750 passt, zeigt der Ratgeber <a href="kleiner-bootsanhaenger.html">Kleiner Bootsanhänger: 350 kg oder 750 kg?</a>.' : ''}${m.name === 'B 1300' ? ' Für Rudervereine gibt es den <a href="ruderbootanhaenger.html">Ruderbootanhänger auf Basis B 1300</a>. Mehrere Optimisten oder Jollen stehen auf der Seite <a href="mehrstockanhaenger-optimisten-jollen.html">Mehrstockanhänger</a>.' : ''}</p>
     </div>
 
     <div class="model-section">

@@ -443,3 +443,16 @@ test('Variantenvergleich: vier Anfragen führen passende Werkstattdaten, Preis u
     const mismatch=check('?variante=b500-450','#modell-b350');await mismatch.submit();assert.equal(mismatch.sent[0].has('anhaengerlaenge'),false);assert.equal(mismatch.mails[0].template_params.modell,'Kontaktanfrage: Anfrage Bootsanhänger · HEKU B 350');
   })();
 });
+
+
+test('B 350 und B 500 nennen pro Rahmenlänge dieselbe Zuladung in Meta und Kaufberatung',()=>{
+ for(const m of all.filter(m=>['B 350','B 500'].includes(m.name))){
+  assert.equal(m.laengen.length,2);
+  const html=read(m.slug);
+  for(const [index,v] of m.laengen.entries()){
+   assert.ok(m.description.includes('ca. '+v.zuladung+' kg'+(index===0?' Zuladung':'')+' bei '+v.laenge),m.name+' '+v.laenge);
+   assert.ok(html.includes('Zuladung je nach Rahmenlänge: '+m.laengen.map(v=>'ca. '+v.zuladung+' kg bei '+v.laenge).join(' oder ')+'.'),m.name);
+  }
+  assert.ok(html.includes('<meta name="description" content="'+m.description+'">'),m.name);
+ }
+});
