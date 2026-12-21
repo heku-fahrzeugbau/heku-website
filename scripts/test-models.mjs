@@ -420,6 +420,20 @@ test('Variantenvergleich: vier Anfragen führen passende Werkstattdaten, Preis u
         assert.equal(r.mails.length,1);assert.equal(r.mails[0].template_params.modell,'Kontaktanfrage: Anfrage Bootsanhänger · HEKU '+m.name+', Anhängerlänge '+v.laenge);
       }
     }
+    // Follow the purchasing-page CTA through the existing model-aware form.
+    const buyingSection=read('bootstrailer.html').split('Rechenbeispiel: Dein Boot wiegt 630 kg')[1].split('</section>')[0];
+    const cta=buyingSection.match(/href="([^"]+)">B 900 für mein Boot prüfen lassen<\/a>/);
+    assert.ok(cta);
+    const target=new URL(cta[1],'https://example.invalid/bootstrailer.html');
+    assert.equal(target.pathname,'/kontakt.html');
+    assert.equal(target.hash,'#modell-b900');
+    assert.ok(buyingSection.includes('href="bootsmodell-verzeichnis.html"') && buyingSection.includes('href="konfigurator.html"'));
+    const direct=check(target.search,target.hash);
+    assert.match(direct.get('modelInquiryContext').textContent,/B 900/);
+    await direct.submit();
+    assert.equal(direct.sent[0].get('modell'),'B 900');
+    assert.equal(direct.mails[0].template_params.modell,'Kontaktanfrage: Anfrage Bootsanhänger · HEKU B 900');
+    assert.equal(direct.events.filter(n=>n==='model_inquiry_submit').length,1);
     const fail=check('?variante=b350-380','#modell-b350',false);await fail.submit();assert.ok(!fail.events.includes('model_inquiry_submit'));assert.equal(fail.mails.length,0);
     const mismatch=check('?variante=b500-450','#modell-b350');await mismatch.submit();assert.equal(mismatch.sent[0].has('anhaengerlaenge'),false);assert.equal(mismatch.mails[0].template_params.modell,'Kontaktanfrage: Anfrage Bootsanhänger · HEKU B 350');
   })();
