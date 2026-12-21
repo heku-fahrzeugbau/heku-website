@@ -398,13 +398,13 @@ test('Variantenvergleich: vier Anfragen führen passende Werkstattdaten, Preis u
   const page=read('bootstrailer.html').split('<!-- small-trailers -->')[1].split('<!-- /small-trailers -->')[0];
   const contact=read('kontakt.html'), code=contact.slice(contact.indexOf('const axleInquiryModels'),contact.indexOf('async function createHubSpotContact'));
   const check=(query,hash,ok=true)=>{
-    const fields={},events=[],sent=[],notes=[],mails=[];
+    const fields={},events=[],payloads=[],sent=[],notes=[],mails=[];
     const values={vorname:'Test',nachname:'Person',anrede:'Frau',email:'test@example.invalid',telefon:'0521000000',plz:'33719',ort:'Bielefeld',strasse:'Test 1',nachricht:'Bootsdaten',betreff:'Anfrage'};
     const get=id=>fields[id]??={value:values[id]||'',checked:true,removeAttribute(){},checkValidity(){return true},classList:{add(){},remove(){}},addEventListener(){}};
     const loc={hash,search:query,href:'https://example.invalid/kontakt.html'};
-    const ctx={document:{getElementById:get},location:loc,window:{location:loc,hekuTrack:n=>events.push(n)},URLSearchParams,FormData,createHubSpotContact:x=>notes.push(x),fetch:async(url,opts)=>{if(opts.body instanceof FormData)sent.push(opts.body);else if(String(url).includes('emailjs'))mails.push(JSON.parse(opts.body));return {ok,json:async()=>({success:ok})}}};
+    const ctx={document:{getElementById:get},location:loc,window:{location:loc,hekuTrack:(n,p)=>{events.push(n);payloads.push([n,p]);}},URLSearchParams,FormData,createHubSpotContact:x=>notes.push(x),fetch:async(url,opts)=>{if(opts.body instanceof FormData)sent.push(opts.body);else if(String(url).includes('emailjs'))mails.push(JSON.parse(opts.body));return {ok,json:async()=>({success:ok})}}};
     vm.runInNewContext(code,ctx);
-    return {get,events,sent,notes,mails,submit:()=>ctx.submitKontakt()};
+    return {get,events,payloads,sent,notes,mails,submit:()=>ctx.submitKontakt()};
   };
   return (async()=>{
     assert.equal((page.match(/<tr>/g)||[]).length,4);
@@ -427,11 +427,16 @@ test('Variantenvergleich: vier Anfragen führen passende Werkstattdaten, Preis u
     const target=new URL(cta[1],'https://example.invalid/bootstrailer.html');
     assert.equal(target.pathname,'/kontakt.html');
     assert.equal(target.hash,'#modell-b900');
+    assert.equal(target.search,'?quelle=kaufberatung');
     assert.ok(buyingSection.includes('href="bootsmodell-verzeichnis.html"') && buyingSection.includes('href="konfigurator.html"'));
     const direct=check(target.search,target.hash);
     assert.match(direct.get('modelInquiryContext').textContent,/B 900/);
     await direct.submit();
     assert.equal(direct.sent[0].get('modell'),'B 900');
+    assert.equal(direct.sent[0].get('modellseite'),'bootstrailer.html');
+    assert.equal(direct.payloads.find(([n])=>n==='model_inquiry_submit')[1].source_page,'bootstrailer.html');
+    const fromModel=check('','#modell-b900');await fromModel.submit();assert.equal(fromModel.sent[0].get('modellseite'),'bootsanhaenger-b900.html');
+    const invalid=check('?quelle=kaufberatung','#modell-b350');await invalid.submit();assert.equal(invalid.sent[0].get('modellseite'),'bootsanhaenger-b350.html');
     assert.equal(direct.mails[0].template_params.modell,'Kontaktanfrage: Anfrage Bootsanhänger · HEKU B 900');
     assert.equal(direct.events.filter(n=>n==='model_inquiry_submit').length,1);
     const fail=check('?variante=b350-380','#modell-b350',false);await fail.submit();assert.ok(!fail.events.includes('model_inquiry_submit'));assert.equal(fail.mails.length,0);

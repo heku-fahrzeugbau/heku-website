@@ -658,7 +658,9 @@ const variantLengths = {"b350-380":"3,80 m","b350-480":"4,80 m","b500-450":"4,50
 /* /variant-keys */
     const variantKey = new URLSearchParams(location.search).get('variante') || '';
     const variantLength = trailerModel && variantKey.startsWith(modelCode + '-') && Object.hasOwn(variantLengths, variantKey) ? variantLengths[variantKey] : '';
-    const modelSource = variantLength ? 'bootstrailer.html' : trailerModel ? 'bootsanhaenger-' + modelCode + '.html' : '';
+    // Nur den bekannten CTA aus dem B-900-Kaufbeispiel zusätzlich zuordnen.
+    const buyingGuideB900 = Boolean(trailerModel && modelCode === 'b900' && new URLSearchParams(location.search).get('quelle') === 'kaufberatung');
+    const modelSource = variantLength || buyingGuideB900 ? 'bootstrailer.html' : trailerModel ? 'bootsanhaenger-' + modelCode + '.html' : '';
     if (trailerModel) {
       const hint = document.getElementById('modelInquiryContext');
       hint.textContent = 'Ihre Anfrage zum HEKU ' + trailerModel + (variantLength ? ' · Anhängerlänge ' + variantLength : '');

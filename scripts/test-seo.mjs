@@ -1398,3 +1398,12 @@ test('GSC-Wachstumspaket: belegte Auswahlhilfe und interne Ziele',()=>{
  assert.match(hu,/Lohnt sich die Reparatur nicht mehr\? <a href="bootstrailer\.html#modelle">/);
  assert.match(read('bootstrailer.html'),/\bid="modelle"/);
 });
+
+
+test('B 350: Ratgeber-FAQ nennt die Zuladung beider Rahmenlängen',()=>{
+ const s=read('kleiner-bootsanhaenger.html');
+ const exact='Beim B 350 stehen je nach Rahmenlänge ca. 265 bis 275 kg Zuladung zur Verfügung.';
+ assert.equal(s.split(exact).length-1,2);
+ assert.match(s,/<td>275 kg<\/td><td>75 kg<\/td><td>3,80 m<\/td>/);
+ assert.match(s,/<td>265 kg<\/td><td>85 kg<\/td><td>4,80 m<\/td>/);
+});
