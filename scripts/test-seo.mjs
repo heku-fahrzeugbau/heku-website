@@ -1361,3 +1361,19 @@ test('Public content shares the WhatsApp contact, technical endpoints do not', (
   assert.ok(!read(file).includes('whatsapp-contact.'), file);
  assert.ok(read('assets/whatsapp-contact.js').includes('https://wa.me/49521200066'));
 });
+
+
+test('Windenstand-Kategorie: Auswahlhilfe stimmt mit Artikeldaten überein',()=>{
+ const category=read('windenstaende-winden.html');
+ const section=category.match(/<p><strong>Rahmenprofil vor der Bestellung messen:[\s\S]*?<\/p>/)?.[0];
+ assert.ok(section);
+ assert.match(section,/50200.*60 × 60 mm/);
+ assert.match(section,/50201.*50202.*50203.*50204.*70 × 70 mm/);
+ assert.match(section,/U-Bügelschrauben/);
+ for (const [sku,profile] of Object.entries({'50200':'60 × 60','50201':'70 × 70','50202':'70 × 70','50203':'70 × 70','50204':'70 × 70'})){
+  assert.ok(section.includes('href="artikel/'+sku+'.html"'),sku);
+  const article=read('artikel/'+sku+'.html');
+  assert.ok(article.includes('<dt>Rahmenprofil</dt><dd>'+profile+' mm (quadratisch)</dd>'),sku);
+  assert.ok(article.includes('<dt>Befestigung</dt><dd>Klemmung mit U-Bügelschrauben</dd>'),sku);
+ }
+});
