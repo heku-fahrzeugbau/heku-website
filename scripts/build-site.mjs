@@ -13,4 +13,4 @@ const ferienPages=applyBetriebsferien(ROOT);
 const feed=generateFeed();
 const changed=[...new Set([...variantPages,...priceTables.changed,...generated.changed,...modelPages.changed,...ferienPages])];
 const xml=generate(ROOT,{modifiedFiles:new Set(changed),modifiedDate:new Date().toISOString().slice(0,10)});
-console.log(`${generated.products.length} Produktseiten, ${modelPages.models.length} Modellseiten, ${feed.count} Merchant-Feed-Artikel, ${priceTables.managedRows} zentrale Preislisten-Zeilen, ${changed.length} HTML-Dateien geändert; ${(xml.match(/<url>/g)||[]).length} Sitemap-URLs.`);
+console.log(`${generated.products.length} Produktseiten, ${modelPages.models.length} Modellseiten, ${feed.count} Merchant-Feed-Artikel, ${feed.localCount} lokale Inventar-Artikel, ${priceTables.managedRows} zentrale Preislisten-Zeilen, ${changed.length} HTML-Dateien geändert; ${(xml.match(/<url>/g)||[]).length} Sitemap-URLs.`);

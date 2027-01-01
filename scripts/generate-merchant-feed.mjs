@@ -15,6 +15,11 @@ const xmlEscape = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 // pickup_sla multi-week passt zu ca. 2–3 Wochen. Kein g:shipping, damit kein
 // erfundener Frachtpreis im Feed steht.
 export const PICKUP_LABEL = 'abholung-bielefeld';
+// Alle Artikel ohne Abhol-Label: Paketversand. Preise und Versandpreise bleiben unverändert.
+export const PARCEL_LABEL = 'paket';
+// Google Business Profile / Merchant Center store_code. Nur hier ändern.
+export const STORE_CODE = 'HEKU-BI';
+export const LOCAL_INVENTORY_FILE = 'merchant-local-inventory.xml';
 
 function accessoryItem(p, root) {
   const e = xmlEscape;
@@ -42,6 +47,7 @@ function accessoryItem(p, root) {
     '        <g:country>DE</g:country>',
     `        <g:price>${ship} EUR</g:price>`,
     '      </g:shipping>',
+    `      <g:shipping_label>${PARCEL_LABEL}</g:shipping_label>`,
     '    </item>'
   ].join('\n');
 }
@@ -89,6 +95,7 @@ function boltItems(root) {
       <g:condition>new</g:condition><g:availability>${cfg.availability}</g:availability>
       <g:price>${o.price}</g:price>${cfg.brand?'\n      <g:brand>'+e(cfg.brand)+'</g:brand>':''}${cfg.noManufacturerIdentifiers?'\n      <g:identifier_exists>no</g:identifier_exists>':''}
       <g:shipping><g:country>DE</g:country><g:price>${o.shipping}</g:price></g:shipping>
+      <g:shipping_label>${PARCEL_LABEL}</g:shipping_label>
     </item>`);
 }
 export function renderFeed(products, trailers, root=ROOT) {
@@ -101,15 +108,43 @@ export function renderFeed(products, trailers, root=ROOT) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>HEKU Shop</title>\n    <link>${BASE}/shop.html</link>\n    <description>${e(channelDescription)}</description>\n${items}\n  </channel>\n</rss>\n`;
 }
 
+function trailerId(m) {
+  return m.name.replace(/\s+/g, '');
+}
+
+function localInventoryItem(m) {
+  const e = xmlEscape;
+  return [
+    '    <item>',
+    `      <g:id>${e(trailerId(m))}</g:id>`,
+    `      <g:store_code>${e(STORE_CODE)}</g:store_code>`,
+    '      <g:availability>in_stock</g:availability>',
+    '      <g:pickup_method>reserve</g:pickup_method>',
+    '      <g:pickup_sla>multi_week</g:pickup_sla>',
+    '    </item>'
+  ].join('\n');
+}
+
+export function renderLocalInventoryFeed(trailers) {
+  const items = trailers.filter(m => m.preisAb !== null).map(localInventoryItem).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>HEKU Lokale Einträge</title>\n    <link>${BASE}/shop.html</link>\n    <description>Lokale Lagerbestände der Bootsanhänger zur Abholung im Werk Bielefeld.</description>\n${items}\n  </channel>\n</rss>\n`;
+}
+
+function writeIfChanged(root, name, xml, changed) {
+  const target = path.join(root, name);
+  if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== xml) {
+    fs.writeFileSync(target, xml);
+    changed.push(name);
+  }
+}
+
 export function generateFeed(root=ROOT) {
   const products = catalog(root);
   const trailers = models(root);
   const xml = renderFeed(products, trailers, root);
-  const target = path.join(root, 'merchant-feed.xml');
+  const localXml = renderLocalInventoryFeed(trailers);
   const changed = [];
-  if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== xml) {
-    fs.writeFileSync(target, xml);
-    changed.push('merchant-feed.xml');
-  }
-  return {products, trailers, count: (xml.match(/<item>/g)||[]).length, changed};
+  writeIfChanged(root, 'merchant-feed.xml', xml, changed);
+  writeIfChanged(root, LOCAL_INVENTORY_FILE, localXml, changed);
+  return {products, trailers, count: (xml.match(/<item>/g)||[]).length, localCount: (localXml.match(/<item>/g)||[]).length, changed};
 }
