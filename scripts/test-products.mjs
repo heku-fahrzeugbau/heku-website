@@ -5,7 +5,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { ROOT, BASE, attributes, generate, pages, render, urlForFile } from './generate-sitemap.mjs';
 import { catalog, categories, categoryHubs, filename, generateProducts, inquiryDataFile, isRetiredArticleRedirect, productDataFile, renderProduct, renderProductCard, technicalData, unitShippingEuro } from './generate-product-pages.mjs';
-import { generateFeed, PICKUP_LABEL } from './generate-merchant-feed.mjs';
+import { generateFeed, PICKUP_LABEL, PARCEL_LABEL, STORE_CODE, LOCAL_INVENTORY_FILE } from './generate-merchant-feed.mjs';
 import { models } from './generate-model-pages.mjs';
 import { committedAvailabilityStarts } from './availability-starts.mjs';
 import { priceTableFiles, syncProductPriceTables } from './sync-product-price-tables.mjs';
@@ -303,7 +303,7 @@ test('Central product data is complete and renders the public shop catalog',()=>
 });
 test('Workflow watches product data, builds/tests, commits managed pages, then explicitly requests Pages build',()=>{
  const w=read('.github/workflows/sitemap.yml');
- for(const s of ['content/produkte/**','content/modelle/**','pages: write','node scripts/build-site.mjs','scripts/test-products.mjs','scripts/test-models.mjs','artikel/','bootsanhaenger-b*.html','produkte.html motorbootanhaenger.html segelbootanhaenger.html','gh api --method POST','/pages/builds','merchant-feed.xml']) assert.ok(w.includes(s),s);
+ for(const s of ['content/produkte/**','content/modelle/**','pages: write','node scripts/build-site.mjs','scripts/test-products.mjs','scripts/test-models.mjs','artikel/','bootsanhaenger-b*.html','produkte.html motorbootanhaenger.html segelbootanhaenger.html','gh api --method POST','/pages/builds','merchant-feed.xml','merchant-local-inventory.xml']) assert.ok(w.includes(s),s);
  assert.equal((w.match(/node --test scripts\/test-seo\.mjs scripts\/test-products\.mjs scripts\/test-models\.mjs/g)||[]).length,2,'PR- und main-Job testen die Modellseiten');
  assert.doesNotMatch(w,/git push --force/);
 });
@@ -455,6 +455,9 @@ test('Merchant feed shipping matches calcVersand and trailers are pickup only',(
   assert.equal(unitShippingEuro(p), expectedShip);
   ships.add(expectedShip);
   assert.match(item, /<g:availability>in_stock<\/g:availability>/);
+  assert.equal((item.match(/<g:shipping_label>/g)||[]).length, 1, p.sku);
+  assert.match(item, new RegExp(`<g:shipping_label>${PARCEL_LABEL}</g:shipping_label>`));
+  assert.doesNotMatch(item, new RegExp(`<g:shipping_label>${PICKUP_LABEL}</g:shipping_label>`));
   assert.match(item, new RegExp(`<g:brand>${p.brand}</g:brand>`));
   assert.match(item, new RegExp(`<g:mpn>${p.sku}</g:mpn>`));
   assert.match(item, /<g:identifier_exists>no<\/g:identifier_exists>/);
@@ -481,7 +484,9 @@ test('Merchant feed shipping matches calcVersand and trailers are pickup only',(
   assert.match(item, /<g:brand>HEKU<\/g:brand>/);
   assert.match(item, new RegExp(`<g:mpn>${m.name}</g:mpn>`));
   assert.match(item, /<g:identifier_exists>no<\/g:identifier_exists>/);
+  assert.equal((item.match(/<g:shipping_label>/g)||[]).length, 1, id);
   assert.match(item, new RegExp(`<g:shipping_label>${PICKUP_LABEL}</g:shipping_label>`));
+  assert.doesNotMatch(item, new RegExp(`<g:shipping_label>${PARCEL_LABEL}</g:shipping_label>`));
   assert.match(item, /<g:pickup_sla>multi-week<\/g:pickup_sla>/);
   assert.doesNotMatch(item, /<g:shipping>|<g:gtin>/);
   const image=item.match(/<g:image_link>([^<]+)<\/g:image_link>/)[1];
@@ -494,6 +499,18 @@ test('Merchant feed shipping matches calcVersand and trailers are pickup only',(
   if(schema(page)["@type"]==="ProductGroup"){for(const v of schema(page).hasVariant)assert.ok(xml.includes("<g:id>"+v.sku+"</g:id>"));continue;}
   assert.match(xml, new RegExp(`<g:id>${file.replace(/\.html$/,'')}</g:id>`), file);
  }
+ const labels=[...xml.matchAll(/<g:shipping_label>([^<]+)<\/g:shipping_label>/g)].map(m=>m[1]);
+ assert.equal(labels.length, items.length);
+ for(const item of items) assert.equal((item.match(/<g:shipping_label>/g)||[]).length, 1);
+ assert.equal(labels.filter(l=>l===PICKUP_LABEL).length, 13);
+ assert.equal(labels.filter(l=>l===PARCEL_LABEL).length, items.length-13);
+ assert.ok(labels.every(l=>l===PICKUP_LABEL||l===PARCEL_LABEL));
+ for(const id of boltIds) {
+  const item=itemById(id);
+  assert.ok(item, id);
+  assert.equal((item.match(/<g:shipping_label>/g)||[]).length, 1, id);
+  assert.match(item, new RegExp(`<g:shipping_label>${PARCEL_LABEL}</g:shipping_label>`));
+ }
  assert.doesNotMatch(read('sitemap.xml'), /merchant-feed/);
  const robots=read('robots.txt');
  assert.equal((robots.match(/^Sitemap:/gm)||[]).length,1);
@@ -501,6 +518,47 @@ test('Merchant feed shipping matches calcVersand and trailers are pickup only',(
  assert.doesNotMatch(robots, /merchant-feed/);
  assert.match(read('scripts/build-site.mjs'), /generateFeed/);
  assert.deepEqual(generateFeed().changed, []);
+});
+test('Local inventory feed lists the 13 trailers for store pickup without prices',()=>{
+ const xml=read('merchant-feed.xml');
+ const local=read(LOCAL_INVENTORY_FILE);
+ const trailers=models().filter(m=>m.preisAb!==null);
+ const trailerIds=trailers.map(m=>m.name.replace(/\s+/g,''));
+ const mainIds=[...xml.matchAll(/<g:id>([^<]+)<\/g:id>/g)].map(m=>m[1]);
+ const items=[...local.matchAll(/<item>[\s\S]*?<\/item>/g)].map(m=>m[0]);
+ const ids=[...local.matchAll(/<g:id>([^<]+)<\/g:id>/g)].map(m=>m[1]);
+ assert.equal(STORE_CODE, 'HEKU-BI');
+ assert.match(read('scripts/generate-merchant-feed.mjs'), /export const STORE_CODE = 'HEKU-BI'/);
+ assert.equal((read('scripts/generate-merchant-feed.mjs').match(/export const STORE_CODE/g)||[]).length, 1);
+ assert.match(local, /xmlns:g="http:\/\/base\.google\.com\/ns\/1\.0"/);
+ assert.match(local, /<rss version="2.0"/);
+ assert.equal(trailerIds.length, 13);
+ assert.deepEqual(ids, trailerIds);
+ assert.equal(items.length, 13);
+ assert.equal(new Set(ids).size, 13);
+ for(const id of ids) assert.ok(mainIds.includes(id), id);
+ for(const item of items) {
+  assert.match(item, /<g:id>[^<]+<\/g:id>/);
+  assert.match(item, new RegExp(`<g:store_code>${STORE_CODE}</g:store_code>`));
+  assert.match(item, /<g:availability>in_stock<\/g:availability>/);
+  assert.match(item, /<g:pickup_method>reserve<\/g:pickup_method>/);
+  assert.match(item, /<g:pickup_sla>multi_week<\/g:pickup_sla>/);
+  assert.doesNotMatch(item, /<g:price>|<price>/);
+  assert.doesNotMatch(item, /<g:price>0(?:\.0+)?(?:\s*EUR)?<\/g:price>/);
+ }
+ assert.doesNotMatch(local, /<g:price>|<price>/);
+ assert.doesNotMatch(read('sitemap.xml'), /merchant-local-inventory/);
+ assert.doesNotMatch(read('robots.txt'), /merchant-local-inventory/);
+ const htmlFiles=[];
+ for(const dir of ['', 'artikel']) {
+  const folder=path.join(ROOT, dir);
+  for(const name of fs.readdirSync(folder)) if(name.endsWith('.html')) htmlFiles.push(dir?dir+'/'+name:name);
+ }
+ for(const file of htmlFiles) assert.doesNotMatch(read(file), /merchant-local-inventory/, file);
+ assert.match(read('scripts/build-site.mjs'), /generateFeed/);
+ assert.match(read('.github/workflows/sitemap.yml'), /merchant-local-inventory\.xml/);
+ assert.match(read('.github/workflows/availability-starts.yml'), /merchant-local-inventory\.xml/);
+ assert.equal(LOCAL_INVENTORY_FILE, 'merchant-local-inventory.xml');
 });
 test('Every accessory Product JSON-LD has a non-empty description',()=>{
  for(const p of all) {
