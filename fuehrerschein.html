@@ -48,17 +48,17 @@
       {
         "@type": "Question",
         "name": "Welchen Führerschein brauche ich für einen Bootsanhänger bis 750 kg?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Für einen ungebremsten Bootsanhänger bis 750 kg zulässiges Gesamtgewicht genügt der normale Klasse-B-Führerschein, sofern die Kombination aus Zugfahrzeug und Anhänger 3.500 kg nicht überschreitet."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Mit Klasse B dürfen Sie ein Zugfahrzeug bis 3.500 kg zulässiger Gesamtmasse mit einem Anhänger bis 750 kg zulässiger Gesamtmasse fahren, gebremst oder ungebremst. Die zulässige Anhängelast und die weiteren technischen Grenzen gelten unabhängig vom Führerschein."}
       },
       {
         "@type": "Question",
         "name": "Darf ich mit Führerschein Klasse B einen schweren Bootsanhänger ziehen?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Mit Klasse B dürfen Sie Anhänger bis 750 kg ungebremst sowie gebremste Anhänger ziehen, solange die Gesamtkombination (Zugfahrzeug + Anhänger) 3.500 kg nicht überschreitet. Für schwerere Kombinationen benötigen Sie B96 oder BE."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Bei einem Anhänger über 750 kg zulässiger Gesamtmasse reicht Klasse B nur, wenn die Summe der zulässigen Gesamtmassen von Zugfahrzeug und Anhänger höchstens 3.500 kg beträgt. Liegt die Summe darüber und bei höchstens 4.250 kg, ist B96 eine Option."}
       },
       {
         "@type": "Question",
         "name": "Was ist der Unterschied zwischen B96 und BE?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Mit B96 dürfen Sie Kombinationen bis 4.250 kg fahren, nach einer kurzen Schulung, ohne Prüfung. BE erlaubt Kombinationen bis 7.000 kg, erfordert aber eine vollständige Fahrprüfung."}
+        "acceptedAnswer": {"@type": "Answer", "text": "B96 gilt für Anhänger über 750 kg bei einer zulässigen Gesamtmasse der Kombination von mehr als 3.500 bis 4.250 kg. BE erlaubt an einem Zugfahrzeug der Klasse B einen Anhänger bis 3.500 kg zulässiger Gesamtmasse."}
       }
     ]
   }
@@ -315,15 +315,15 @@
         <div class="klasse-card">
           <div class="klasse-badge">B</div>
           <div class="klasse-name">Klasse B</div>
-          <div class="klasse-limit">Kombination bis 3.500 kg</div>
-          <p class="klasse-desc">Der Standard-Pkw-Führerschein. Erlaubt ungebremste Anhänger bis 750 kg sowie gebremste Anhänger, solange die Gesamtkombination 3.500 kg nicht übersteigt.</p>
+          <div class="klasse-limit">Anhänger bis 750 kg oder Kombination bis 3.500 kg</div>
+          <p class="klasse-desc">Mit Klasse B dürfen Sie ein Zugfahrzeug bis 3.500 kg zulässiger Gesamtmasse mit einem Anhänger bis 750 kg zulässiger Gesamtmasse fahren, gebremst oder ungebremst. Bei einem Anhänger über 750 kg zulässiger Gesamtmasse reicht Klasse B nur, wenn die Summe der zulässigen Gesamtmassen von Zugfahrzeug und Anhänger höchstens 3.500 kg beträgt.</p>
           <span class="klasse-tag tag-green">Kein Zusatz nötig</span>
         </div>
         <div class="klasse-card">
           <div class="klasse-badge">B96</div>
           <div class="klasse-name">Klasse B96</div>
           <div class="klasse-limit">Kombination bis 4.250 kg</div>
-          <p class="klasse-desc">Eine Erweiterung des B-Führerscheins ohne Prüfung, nur eine Schulung beim Fahrlehrer. Für mittelschwere Gespanne bis 4.250 kg zulässiges Gesamtgewicht.</p>
+          <p class="klasse-desc">Eine Erweiterung der Klasse B durch eine Schulung ohne Prüfung. Sie gilt für Anhänger über 750 kg, wenn Zugfahrzeug und Anhänger zusammen mehr als 3.500 kg und höchstens 4.250 kg zulässige Gesamtmasse haben.</p>
           <span class="klasse-tag tag-yellow">Kurze Schulung</span>
         </div>
         <div class="klasse-card">
@@ -339,14 +339,14 @@
     <!-- TABELLE -->
     <div class="section-block">
       <div class="section-title">Gewichtstabelle: Was darf ich fahren?</div>
-      <p class="section-text">Die folgende Tabelle zeigt, welche Kombination aus Anhänger-Gesamtgewicht und Zugfahrzeug welchen Führerschein erfordert. Maßgeblich ist immer das <strong>zulässige Gesamtgewicht</strong> (zGM), nicht das tatsächliche Leergewicht.</p>
+      <p class="section-text">Die folgende Tabelle zeigt, welche Kombination aus Anhänger-Gesamtgewicht und Zugfahrzeug welchen Führerschein erfordert. Für den Führerschein zählen die <strong>zulässigen Gesamtmassen</strong> (zGM), nicht die tatsächlichen Gewichte. Die Tabelle gilt für Zugfahrzeuge der Klasse B bis 3.500 kg zGM.</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Anhänger zGM</th>
-              <th>Kombination gesamt</th>
+              <th>Summe der zulässigen Gesamtmassen</th>
               <th>Klasse B</th>
               <th>B96</th>
               <th>BE</th>
@@ -354,36 +354,29 @@
           </thead>
           <tbody>
             <tr>
-              <td>bis 750 kg (ungebremst)</td>
+              <td>bis 750 kg (gebremst oder ungebremst)</td>
+              <td>bis 4.250 kg</td>
+              <td class="td-check">ja</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>über 750 kg</td>
               <td>bis 3.500 kg</td>
               <td class="td-check">ja</td>
               <td>-</td>
               <td>-</td>
             </tr>
             <tr>
-              <td>bis 750 kg (gebremst)</td>
-              <td>bis 3.500 kg</td>
-              <td class="td-check">ja</td>
-              <td>-</td>
-              <td>-</td>
-            </tr>
-            <tr>
-              <td>751 kg bis ~1.700 kg</td>
-              <td>bis 3.500 kg</td>
-              <td class="td-check">ja</td>
-              <td>-</td>
-              <td>-</td>
-            </tr>
-            <tr>
-              <td>751 kg bis ~2.000 kg</td>
-              <td>3.501 bis 4.250 kg</td>
+              <td>über 750 kg</td>
+              <td>über 3.500 bis 4.250 kg</td>
               <td class="td-cross">nein</td>
               <td class="td-check">ja</td>
               <td class="td-check">ja</td>
             </tr>
             <tr>
-              <td>bis 3.500 kg</td>
-              <td>4.251 bis 7.000 kg</td>
+              <td>über 750 bis 3.500 kg</td>
+              <td>über 4.250 bis 7.000 kg</td>
               <td class="td-cross">nein</td>
               <td class="td-cross">nein</td>
               <td class="td-check">ja</td>
@@ -394,7 +387,7 @@
 
       <div class="infobox">
         <div class="infobox-title">Hinweis</div>
-        <p>Diese Tabelle gibt eine Orientierung: die konkrete Grenze hängt immer vom zulässigen Gesamtgewicht Ihres Zugfahrzeugs ab. Im Fahrzeugschein steht das zGM des Pkw; addieren Sie dazu das zGM des Anhängers. Das Ergebnis bestimmt die nötige Klasse.</p>
+        <p>Beispiel: Ein Pkw mit 3.000 kg zGM und ein Anhänger mit 750 kg zGM ergeben 3.750 kg. Für den Führerschein reicht hier Klasse B. Prüfen Sie separat die Anhängelast und die übrigen technischen Grenzen. Rechtsgrundlagen: <a href="https://www.gesetze-im-internet.de/fev_2010/__6.html">§ 6 FeV</a> und <a href="https://www.gesetze-im-internet.de/fev_2010/__6a.html">§ 6a FeV</a>.</p>
       </div>
     </div>
 
@@ -416,13 +409,29 @@
     <!-- B96 DETAILS -->
     <div class="section-block">
       <div class="section-title">B96: Die günstige Zwischenstufe</div>
-      <p class="section-text">Die Klasse B96 wurde 2013 in Deutschland eingeführt. Sie ermöglicht Gespanne bis 4.250 kg ohne vollständige Fahrprüfung. Stattdessen absolvieren Sie beim Fahrlehrer eine theoretische und praktische Schulung von in der Regel 7 Stunden. Kosten: typischerweise 200 bis 400 €.</p>
+      <p class="section-text">Die Klasse B96 wurde 2013 in Deutschland eingeführt. Sie gilt für Anhänger über 750 kg und Kombinationen mit mehr als 3.500 kg bis höchstens 4.250 kg zGM. Stattdessen absolvieren Sie beim Fahrlehrer eine theoretische und praktische Schulung von in der Regel 7 Stunden. Kosten: typischerweise 200 bis 400 €.</p>
       <p class="section-text">B96 lohnt sich vor allem für Bootseigner mit schwererem Motorboot auf einem Tandemanhänger, die kein vollständiges BE-Studium benötigen. Der Eintrag wird direkt im Führerschein vermerkt.</p>
     </div>
 
     <!-- FAQ -->
     <div class="section-block">
       <div class="section-title">Häufige Fragen</div>
+
+      <div style="margin-bottom:24px;">
+        <p style="font-weight:600;margin-bottom:6px;">Welchen Führerschein brauche ich für einen Bootsanhänger bis 750 kg?</p>
+        <p class="section-text">Mit Klasse B dürfen Sie ein Zugfahrzeug bis 3.500 kg zulässiger Gesamtmasse mit einem Anhänger bis 750 kg zulässiger Gesamtmasse fahren, gebremst oder ungebremst. Die zulässige Anhängelast und die weiteren technischen Grenzen gelten unabhängig vom Führerschein.</p>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <p style="font-weight:600;margin-bottom:6px;">Darf ich mit Führerschein Klasse B einen schweren Bootsanhänger ziehen?</p>
+        <p class="section-text">Bei einem Anhänger über 750 kg zulässiger Gesamtmasse reicht Klasse B nur, wenn die Summe der zulässigen Gesamtmassen von Zugfahrzeug und Anhänger höchstens 3.500 kg beträgt. Liegt die Summe darüber und bei höchstens 4.250 kg, ist B96 eine Option.</p>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <p style="font-weight:600;margin-bottom:6px;">Was ist der Unterschied zwischen B96 und BE?</p>
+        <p class="section-text">B96 gilt für Anhänger über 750 kg bei einer zulässigen Gesamtmasse der Kombination von mehr als 3.500 bis 4.250 kg. BE erlaubt an einem Zugfahrzeug der Klasse B einen Anhänger bis 3.500 kg zulässiger Gesamtmasse.</p>
+      </div>
+
 
       <div style="margin-bottom:24px;">
         <p style="font-weight:600;margin-bottom:6px;">Gilt mein alter Führerschein (vor 1999) noch?</p>
